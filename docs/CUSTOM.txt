@@ -1,0 +1,7 @@
+﻿このZIPは独自ビルドです。公式配布版と同じバージョン番号でも、ノイログのサポート対象外です。
+LICENSE を確認してください。利用規約.txt は公式版についての参考資料です。
+設定と多重起動防止は公式版と共通です。検証には別の Windows ユーザーまたは仮想環境を推奨します。
+
+This ZIP is an unsupported custom build, even if the version number matches the official release.
+See LICENSE. The official terms are included for reference only.
+Settings and the single-instance event are shared with the official app. Use a separate Windows account or VM for manual tests.

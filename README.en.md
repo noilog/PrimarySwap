@@ -1,0 +1,58 @@
+# PrimarySwap 1.3.0
+
+[日本語](README.md) · English · [Privacy](PRIVACY.md) · [Build](BUILD.md)
+
+**Launch games on a preferred monitor from your usual launcher.** PrimarySwap runs in the Windows notification area and helps when a game always opens on the primary display. All features are free for personal and commercial use by individuals and organizations.
+
+When a registered game starts, PrimarySwap temporarily makes its chosen display primary for Windows. By default it restores the previous primary display after the game covers the target display for two seconds. It cannot move a running game. If the game remembers its monitor, use that setting first.
+
+![Monitor 2 selected for a game](screenshots/main-en.png)
+
+## Install
+
+[Latest Windows ZIP](https://github.com/noilog/PrimarySwap/releases/latest/download/PrimarySwap-win.zip) · [Releases](https://github.com/noilog/PrimarySwap/releases)
+
+Designed for Windows 11 x64 with .NET Framework 4.8 or later and at least two displays in extended mode. Extract the ZIP and run PrimarySwap.exe alongside README.txt. Administrator rights are normally unnecessary. Official version 1.3.0 is unsigned. If Windows warns you, verify the source and checksum. Do not run a file you cannot verify.
+
+## Set up once
+
+1. Launch your game normally. Click **Add** and choose the game window. Selecting the launcher monitors the launcher instead.
+2. If missing, browse for an executable or drop an .exe or a direct .lnk shortcut.
+3. Use **Identify displays** and select a monitor in the diagram. Changes save automatically.
+4. Exit the game and launch it again. For future sessions, keep PrimarySwap running and launch games as usual.
+
+![Selecting a running game](screenshots/picker-en.png)
+
+Images show the actual forms rendered with fictional data. Closing the window keeps monitoring active. Double-click the tray icon to reopen or right-click and choose Exit. You can change language and theme or enable startup at sign-in.
+
+## Troubleshooting
+
+Switching affects Windows globally. Displays may flicker and other windows may move. Detection can be too late for some games. Check History. If restoration happens too early, right-click the game and open Game settings to select a delay or wait for exit. The default mode attempts restoration after at most 90 seconds.
+
+A crash cannot restore the display immediately. Restart PrimarySwap and review the recovery prompt, or select the original monitor in Windows Settings → System → Display and make it primary again.
+
+## Update or uninstall
+
+![Example prompt using fictional version 1.4.0](screenshots/update-en.png)
+
+Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Later defers the prompt until the next check. Skip this version hides only its automatic notification.
+
+Only Update now downloads the ZIP. Close registered games and full-screen apps first. Monitoring pauses briefly during restart in the tray. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
+
+To upgrade from 1.2.2 or earlier or to update manually, disable startup and exit via the tray before extracting a new version into a separate folder. Re-enable startup as needed. To uninstall, exit the same way and remove the extracted files. Only remove %LOCALAPPDATA%\ScreenLaunch if you no longer need settings and history shared with ScreenLaunch.
+
+## Transparency and terms
+
+Inspect [source](src/) and [tests](tests/) to verify process detection, display changes and data handling. See [build instructions](BUILD.md) and [differences from the official build](docs/DIFFERENCES.md).
+
+[Official terms](docs/利用規約.txt) · [Source Available License v1.0](LICENSE)
+
+Unmodified official releases may be shared within the same organization. Internal distribution of source or custom builds requires prior permission.
+
+Inspection, private modification and builds for your own use, and forks under GitHub’s terms are allowed. Unauthorized reuse and redistribution are prohibited. Do not sell the software. Custom builds are unsupported.
+
+[Contact and permissions](https://midnight-online.com/toiawae/) · [Optional support via OFUSE](https://ofuse.me/noilog)
+
+Donations do not unlock features. Redact paths, names and timestamps before sharing reports.
+
+© 2026 Noilog

@@ -1,0 +1,27 @@
+﻿PrimarySwap 公式配布版 利用規約 / Official Release Terms
+© 2026 ノイログ / Noilog　2026年12月28日制定・改定なし / Issued 28 December 2026, no revisions
+
+1. 対象と利用
+ノイログが公式に配布する PrimarySwap に適用します。個人・法人とも全機能を無料で、業務、収益化した配信など商用・非商用を問わず使えます。ご自身または同一組織内での利用を目的に、複数のPCへの導入、バックアップ、未改変の公式版の同一組織内での配布ができます。支援は任意で、機能・利用条件に影響しません。ソースと独自ビルドには LICENSE が適用されます。
+
+2. 権利と配布
+著作権表示と作者名を維持し、作者を詐称しないでください。本ソフト自体の全部・一部の販売、ダウンロードへの課金、有料会員限定特典としての提供を禁止します。無償・有償を問わず、第1項の範囲を超える転載・再配布、改変版の配布、他製品への組み込み・同梱、広告付きインストーラーによる提供には事前許可が必要です。配布許可だけでは販売できません。
+
+3. 紹介と素材
+紹介記事・動画での操作画面の掲載と公式ページへのリンクは自由です。画像・アイコンの素材としての再配布や他製品のロゴへの転用は許可しません。第三者の権利は各権利者に帰属します。法令上認められる利用を妨げません。
+
+4. 動作とデータ
+Windows 全体のメイン画面を変更します。ちらつきやウィンドウの移動が起こり得ます。必要に応じて Windows の設定から手動で戻してください。登録と履歴はPC内に保存します。公式配布用ビルドは起動時と24時間ごと、または手動確認時にGitHubへ接続します。自動確認はバージョン情報から無効化できます。承認後に更新を取得します。接続先にIPアドレスやバージョンが伝わります。登録や履歴は送信しません。共有ファイルの参照時などにはOSが通信する場合があります。
+
+5. 免責
+法令で認められる範囲で、全環境での動作、互換性、復元の成功、提供やサポートの継続は保証しません。法令により制限できない責任を制限しません。日英の内容に差異がある場合は日本語版を優先します。
+
+English
+1. These terms cover official releases from Noilog. All features are free for individuals and organizations, including business use and monetized streams. For your own use or use within the same organization, you may install on multiple computers, make backups and distribute unmodified official releases internally. Support is voluntary and does not affect access. LICENSE governs source and custom builds.
+2. Retain copyright and author notices. Do not misrepresent authorship, sell any part of the software, charge for downloads or provide paid membership exclusives. Reposting or redistribution beyond section 1, distributing modifications, integration, bundling and ad-supported installers require prior permission even when free. Distribution permission does not authorize sales.
+3. You may link to the official page and show the interface in reviews or videos. Do not redistribute images or icons as assets or use them as another product’s logo. Third-party rights and statutory exceptions remain unaffected.
+4. Changes affect the Windows primary display system-wide. Flicker or window movement may occur. Manual restoration may be necessary. Settings and history are local. Release-channel builds contact GitHub at startup, every 24 hours and on manual checks. Disable automatic checks in About. Downloads require approval. GitHub receives the client IP address and app version, not registrations or history. Windows may access the network for shared files.
+5. To the extent permitted by law, compatibility, successful restoration, ongoing availability and support are not guaranteed. Mandatory legal protections remain unaffected. Japanese prevails in case of discrepancies.
+
+利用許可・お問い合わせ / Permissions and contact
+https://midnight-online.com/toiawae/
