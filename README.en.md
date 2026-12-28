@@ -4,15 +4,21 @@
 
 **Launch games on a preferred monitor from your usual launcher.** PrimarySwap runs in the Windows notification area and helps when a game always opens on the primary display. All features are free for personal and commercial use by individuals and organizations.
 
+**[Download for Windows (PrimarySwap-win.zip)](https://github.com/noilog/PrimarySwap/releases/latest/download/PrimarySwap-win.zip)** · [Latest release and SHA-256](https://github.com/noilog/PrimarySwap/releases/latest) · [All releases](https://github.com/noilog/PrimarySwap/releases)
+
 When a registered game starts, PrimarySwap temporarily makes its chosen display primary for Windows. By default it restores the previous primary display after the game covers the target display for two seconds. It cannot move a running game. If the game remembers its monitor, use that setting first.
 
 ![Monitor 2 selected for a game](screenshots/main-en.png)
 
 ## Install
 
-[Latest Windows ZIP](https://github.com/noilog/PrimarySwap/releases/latest/download/PrimarySwap-win.zip) · [Releases](https://github.com/noilog/PrimarySwap/releases)
+**Recommended setup** · Windows 11 x64, .NET Framework 4.8 or later, and at least two displays in extended mode.
 
-Designed for Windows 11 x64 with .NET Framework 4.8 or later and at least two displays in extended mode. Extract the ZIP and run PrimarySwap.exe alongside README.txt. Administrator rights are normally unnecessary. Official version 1.3.0 is unsigned. If Windows warns you, verify the source and checksum. Do not run a file you cannot verify.
+1. Download `PrimarySwap-win.zip` above. The GitHub “Source code” archives are for developers.
+2. Right-click the ZIP and choose **Extract All**.
+3. Run `PrimarySwap.exe` from the folder containing `README.txt`. Administrator rights are normally unnecessary.
+
+Official version 1.3.0 is unsigned. If Windows warns you, check the source and SHA-256 on the release page. Do not run a file you cannot verify.
 
 ## Set up once
 
@@ -34,6 +40,8 @@ A crash cannot restore the display immediately. Restart PrimarySwap and review t
 ## Update or uninstall
 
 ![Example prompt using fictional version 1.4.0](screenshots/update-en.png)
+*The update prompt shows a fictional version (1.4.0) for illustration.*
+
 
 Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Later defers the prompt until the next check. Skip this version hides only its automatic notification.
 

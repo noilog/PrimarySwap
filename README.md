@@ -4,15 +4,21 @@
 
 **毎回メイン画面に出てしまうゲームを、いつものランチャーから別のモニターで起動するためのWindows常駐ツールです。** 個人・法人ともに全機能無料で、商用利用も可能です。
 
+**[Windows版をダウンロード（PrimarySwap-win.zip）](https://github.com/noilog/PrimarySwap/releases/latest/download/PrimarySwap-win.zip)** · [最新版の説明とSHA-256](https://github.com/noilog/PrimarySwap/releases/latest) · [過去のリリース](https://github.com/noilog/PrimarySwap/releases)
+
 ゲームの起動を検知すると、設定した画面を一時的にWindowsのメイン画面にします。標準ではその画面で全画面表示が2秒続くと元に戻します。起動済みのウィンドウは移動しません。ゲーム自体が起動先を記憶できる場合は、まずそちらをお使いください。
 
 ![画面2を起動先に指定したメイン画面](screenshots/main-ja.png)
 
-## 入手と導入
+## インストール
 
-[最新版のWindows用ZIP](https://github.com/noilog/PrimarySwap/releases/latest/download/PrimarySwap-win.zip) · [リリース一覧](https://github.com/noilog/PrimarySwap/releases)
+**動作環境の目安**　Windows 11 x64、.NET Framework 4.8 以降、拡張表示のモニター2台以上。
 
-Windows 11 x64、拡張表示のモニター2台以上、.NET Framework 4.8以降を想定しています。ZIPを展開し、説明書と同じフォルダーの PrimarySwap.exe を起動してください。通常は管理者権限不要です。公式版1.3.0は未署名です。Windowsの警告が出た場合は配布元とハッシュを確認し、不明な場合は実行しないでください。
+1. 上のリンクから `PrimarySwap-win.zip` をダウンロードします。GitHubの「Source code」は開発用です。
+2. ZIPを右クリックし、「すべて展開」を選びます。
+3. 展開先で `README.txt` と同じフォルダーにある `PrimarySwap.exe` を起動します。通常は管理者権限不要です。
+
+公式版1.3.0は未署名です。Windowsの警告が出た場合は配布元とリリースページのSHA-256を確認し、不明な場合は実行しないでください。
 
 ## 初回の設定
 
@@ -34,6 +40,8 @@ Windows 11 x64、拡張表示のモニター2台以上、.NET Framework 4.8以�
 ## 更新・削除
 
 ![更新通知の例（1.4.0 は架空の例）](screenshots/update-ja.png)
+*更新通知の例です。画像の1.4.0は架空のバージョンです。*
+
 
 公式配布用ビルドは起動約15秒後と以降24時間ごとに GitHub で正式版を確認します。「バージョン情報」で自動確認をオフにできます。手動確認は同じ画面またはトレイの「更新を確認」から行えます。「あとで」は次回の確認まで見送り、「このバージョンをスキップ」はその版の自動通知だけを止めます。
 
@@ -43,7 +51,7 @@ Windows 11 x64、拡張表示のモニター2台以上、.NET Framework 4.8以�
 
 ## 検証と利用条件
 
-監視・画面変更・保存・通信の実装を利用者自身が確認できるよう、[本体](src/)と[テスト](tests/)を公開する方針です。[公式版との違い](docs/DIFFERENCES.md)と[ビルド手順](BUILD.md)をご覧ください。
+監視・画面変更・保存・通信の実装を利用者自身が確認できるよう、[本体](src/)と[テスト](tests/)を公開しています。[公式版との違い](docs/DIFFERENCES.md)と[ビルド手順](BUILD.md)をご覧ください。
 
 [公式版の規約](docs/利用規約.txt) · [PrimarySwap Source Available License v1.0](LICENSE)
 
