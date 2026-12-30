@@ -6,6 +6,8 @@
 
 **[Windows版をダウンロード（PrimarySwap-win.zip）](https://github.com/noilog/PrimarySwap/releases/latest/download/PrimarySwap-win.zip)** · [最新版の説明とSHA-256](https://github.com/noilog/PrimarySwap/releases/latest) · [過去のリリース](https://github.com/noilog/PrimarySwap/releases)
 
+[図解とスクリーンショットで見るPrimarySwapの初回設定と全機能の使い方（ノイログ）](https://midnight-online.com/primaryswap/)
+
 ゲームの起動を検知すると、設定した画面を一時的にWindowsのメイン画面にします。標準ではその画面で全画面表示が2秒続くと元に戻します。起動済みのウィンドウは移動しません。ゲーム自体が起動先を記憶できる場合は、まずそちらをお使いください。
 
 ![画面2を起動先に指定したメイン画面](screenshots/main-ja.png)
