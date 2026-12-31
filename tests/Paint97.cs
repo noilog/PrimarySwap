@@ -55,6 +55,6 @@ class Selection{
    }
    Console.WriteLine("PASS selection transitions: "+count+" full invalidations="+fullRedraws);return 0;
   }catch(Exception e){Console.WriteLine(e);return 1;}
-  finally{File.Delete(Path.Combine(Catalog.Root,"games-v09.xml"));Directory.Delete(Catalog.Root);}
+  finally{File.Delete(Path.Combine(Catalog.Root,"games.xml"));Directory.Delete(Catalog.Root);}
  }
 }

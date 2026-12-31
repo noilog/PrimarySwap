@@ -15,7 +15,7 @@ function Invoke-Check([string]$Name,[string]$Language){
 }
 Invoke-Check InterfaceTests ja
 Invoke-Check InterfaceTests en
-foreach($n in 'Damage','ExitTest','Selection','RenameTest','Verify','Crash','LogoBuild','UpdateTests'){Invoke-Check $n local}
+foreach($n in 'Damage','ExitTest','Selection','RenameTest','Verify','Crash','LogoBuild','UpdateTests','MigrationTests'){Invoke-Check $n local}
 $icon=Join-Path $base 'LogoBuild-local\PrimarySwap.ico'
 if((Get-FileHash -LiteralPath $icon).Hash -ne (Get-FileHash -LiteralPath "$PSScriptRoot\src\PrimarySwap.ico").Hash){throw 'アイコン不一致 / Icon bytes differ. Check GDI+ and PNG encoder versions.'}
 Write-Output 'PASS icon SHA-256'

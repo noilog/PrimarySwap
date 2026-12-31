@@ -16,15 +16,15 @@ Push-Location -LiteralPath $PSScriptRoot
 try{
     $out=Join-Path $PSScriptRoot artifacts
     [IO.Directory]::CreateDirectory($out) | Out-Null
-    $files='AddGame Display Engine GameActions Language PrimarySwap Recovery Removal Screens Support Theme Views WindowProbe Updates UpdateUI'.Split(' ') | ForEach-Object {"src\$_.cs"}
+    $files='AddGame Display Engine GameActions Language PrimarySwap Recovery Removal Screens Support Theme Views WindowProbe Updates UpdateUI Migration'.Split(' ') | ForEach-Object {"src\$_.cs"}
     $opts='/r:System.IO.Compression.dll','/r:System.Web.Extensions.dll','/nologo','/optimize+','/debug-','/deterministic+','/codepage:65001','/platform:anycpu','/win32icon:src\PrimarySwap.ico'
     if($ReleaseChannel){$opts+="/define:RELEASE_CHANNEL"}
     if($Test){
         [IO.Directory]::CreateDirectory((Join-Path $out tests)) | Out-Null
-        $extra='Crash Damage ExitTest Paint97 RenameTest Verify InterfaceTests UpdateTests LogoBuild'.Split(' ') | ForEach-Object {"tests\$_.cs"}
+        $extra='Crash Damage ExitTest Paint97 RenameTest Verify InterfaceTests UpdateTests MigrationTests LogoBuild'.Split(' ') | ForEach-Object {"tests\$_.cs"}
         & $Compiler @opts /target:exe /main:UpdateTests /out:artifacts\tests\PrimarySwap.exe @files @extra
         if($LASTEXITCODE){throw 'Update fixture compilation failed'}
-        foreach($name in 'InterfaceTests','Damage','ExitTest','Selection','RenameTest','Verify','Crash','LogoBuild','UpdateTests'){
+        foreach($name in 'InterfaceTests','Damage','ExitTest','Selection','RenameTest','Verify','Crash','LogoBuild','UpdateTests','MigrationTests'){
             & $Compiler @opts /target:exe "/main:$name" "/out:artifacts\tests\$name.exe" @files @extra
             if($LASTEXITCODE){throw "テストのコンパイル失敗 / Test compilation failed ($name)"}
         }

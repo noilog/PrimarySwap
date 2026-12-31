@@ -1,4 +1,4 @@
-﻿PrimarySwap 1.3.0   |   Windows 11   |   日本語・English
+﻿PrimarySwap 1.3.1   |   Windows 11   |   日本語・English
 English guide below. Search for [English].
 
 
@@ -29,8 +29,8 @@ English guide below. Search for [English].
 「今すぐ更新」を押したときだけ ZIP を取得し、検証後にトレイへ再起動します。登録したゲームや全画面表示を終了してから実行してください。再起動中は監視が一時停止します。更新に失敗した場合は旧版への復旧を試みます。作業中は電源を切らないでください。自動復旧できなかった場合はアプリを終了し、表示された退避先の .previous ファイルを保全して、公式ZIPを別フォルダーに展開してください。
 
 1.2.2 以前から移行するとき・手動で更新する場合
-旧版で自動起動を有効にしている場合は解除し、トレイから旧版を終了します。
-新版を展開して起動し、必要なら自動起動を再設定してください。ScreenLaunch 0.9.0 以降と設定を共有します。
+トレイから旧版を終了し、新版を別フォルダーに展開して起動します。
+初回起動時に %LOCALAPPDATA%\ScreenLaunch からゲーム登録、設定、履歴をコピーします。移行先にあるファイルは上書きしません。自動起動の設定も引き継ぎます。旧フォルダーは残りますが、以後は新版で設定してください。
 
 元に戻すタイミング
 ゲームを右クリックし「ゲームの設定」で選びます。
@@ -59,8 +59,8 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 常駐と終了
 起動と同時に起動先を設定済みのゲームを監視します。× でトレイに格納し、アイコンのダブルクリックで再表示します。
 起動後、最初に × を押したときにトレイでの操作方法を通知します。Windows の設定によっては通知が表示されません。終了はトレイアイコンを右クリックして「終了」。自動起動は任意です。exe を移動・削除する前に設定を解除してください。
-保存先　%LOCALAPPDATA%\ScreenLaunch\games-v09.xml
-自動起動　ユーザーのスタートアップフォルダー内 ScreenLaunch-Watch.lnk
+保存先　%LOCALAPPDATA%\PrimarySwap\games.xml
+自動起動　ユーザーのスタートアップフォルダー内 PrimarySwap.lnk
 
 動作と制限
 約100ミリ秒ごとに登録したゲームをまとめて探します。実行パスを取得できない場合は登録が一意の exe 名で照合します。
@@ -90,7 +90,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 起動検出、モニターの変更・復元、切り替えなかった理由、監視の一時停止などを記録します。
 「起動を検出」はプロセスを検出した時刻です。ゲームが指定先に表示されたことを保証するものではありません。
 「指定先で全画面表示を2秒間確認」はゲームのウィンドウが指定画面とほぼ同じ位置・大きさで2秒間続いたことを示します。
-履歴はこのPCの %LOCALAPPDATA%\ScreenLaunch\history.txt に最大200件保存します。外部には送信しません。
+履歴はこのPCの %LOCALAPPDATA%\PrimarySwap\history.txt に最大200件保存します。外部には送信しません。
 「履歴をコピー」で表示中の履歴をまとめてコピーできます。共有前に登録名と日時をご確認ください。
 「履歴を消去」は保存済みの履歴を削除します。監視は継続し、新しい動作は再び記録されます。
 
@@ -100,11 +100,11 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 
 アンインストール
 自動起動を解除し、トレイアイコンから終了した後に配布ファイルを削除します。
-ゲームの登録や履歴も不要な場合は %LOCALAPPDATA%\ScreenLaunch 内のデータを確認し、不要なファイルを削除してください。
+ゲームの登録や履歴も不要な場合は %LOCALAPPDATA%\PrimarySwap と旧フォルダー %LOCALAPPDATA%\ScreenLaunch の内容を確認し、不要なファイルを削除してください。
 
 表示言語
 初回は Windows の表示言語が日本語なら日本語、それ以外は英語です。上部の English または 日本語 ボタンで切り替えられます。
-選択は %LOCALAPPDATA%\ScreenLaunch\language.txt に保存されます。登録名や記録済みの履歴は翻訳しません。
+選択は %LOCALAPPDATA%\PrimarySwap\language.txt に保存されます。登録名や記録済みの履歴は翻訳しません。
 
 設定の破損
 破損した登録ファイルや復旧記録は、確認後に同じフォルダーに .bak として退避します。
@@ -112,6 +112,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 「いいえ」を選ぶと対象ファイルを変更せずに終了します。
 
 主な更新履歴
+1.3.1   保存先と自動起動名を PrimarySwap に統一。旧設定を自動移行
 1.3.0   GitHub の更新確認、承認後の更新と復旧を追加
 1.2.2   登録データの検証と破損ファイルの退避を追加
 1.2.1   アプリアイコンを変更
@@ -124,7 +125,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 初回は作業中のファイルを保存し、元のメイン画面を確認してからお試しください。
 
 [English]
-PrimarySwap 1.3.0 for Windows 11
+PrimarySwap 1.3.1 for Windows 11
 
 What it does
 PrimarySwap helps with games that always open on the Windows primary display.
@@ -139,8 +140,8 @@ Only Update now downloads the ZIP. Close registered games and full-screen apps f
 
 Getting started
 1. Extract PrimarySwap.exe and README.txt into the same folder and run PrimarySwap.exe.
-   To upgrade, first turn off automatic startup in the old version and exit it from the tray.
-   Re-enable automatic startup if needed. Settings are shared with ScreenLaunch 0.9.0 and later.
+   For manual upgrades, exit the old version from the tray before running the new one.
+   First launch imports settings and history from %LOCALAPPDATA%\ScreenLaunch and migrates startup. Old data remains. Existing destination files take priority.
 2. Start the game as usual. In PrimarySwap, click Add and select the game window.
    If both the launcher and game appear, select the game. Search by title or executable name.
    You can also browse for or drop a single .exe or .lnk file. A shortcut must point directly
@@ -173,7 +174,7 @@ a unique executable name can be used instead. Games already running when monitor
 Only one switch can be active at a time. Other games started during a switch are skipped.
 Closing the window keeps PrimarySwap in the system tray. Double-click the tray icon to reopen.
 Right-click and choose Exit to quit. Automatic startup at sign-in is optional.
-Turn it off before moving or deleting the executable. The startup shortcut is ScreenLaunch-Watch.lnk.
+Turn it off before moving or deleting the executable. The startup shortcut is PrimarySwap.lnk.
 
 Recovery
 Check your assignments after changing your monitor layout. After an unexpected shutdown,
@@ -188,13 +189,13 @@ Open History from the main window or tray menu. The newest 200 events are saved 
 including times and game names. Launch detection alone does not confirm where a game appeared.
 Review names and timestamps before sharing copied history. Clear history removes stored entries.
 Monitoring continues to log new events. PrimarySwap does not upload your history.
-Settings are in %LOCALAPPDATA%\ScreenLaunch (games-v09.xml, theme.txt, language.txt,
+Settings are in %LOCALAPPDATA%\PrimarySwap (games.xml, theme.txt, language.txt,
 history.txt and pending-v09.txt during display switching).
 About shows the version. User guide opens this file.
 
 Uninstall
 Disable automatic startup, exit via the tray, then delete the extracted files.
-If you no longer need your settings or history, review the local data folder and remove unwanted files.
+If you no longer need your settings or history, review both the current and legacy data folders and remove unwanted files.
 
 Damaged settings
 You can archive a damaged game list or recovery record as a .bak file in the same folder.
@@ -202,6 +203,7 @@ Archiving the list starts an empty list. After archiving a recovery record, chec
 Choose No to exit without modifying the affected file.
 
 Release highlights
+1.3.1   Migrate settings and startup shortcut to PrimarySwap
 1.3.0   GitHub checks, approved updates and rollback
 1.2.2   Validate game settings and offer to archive damaged files
 1.2.1   New application icon

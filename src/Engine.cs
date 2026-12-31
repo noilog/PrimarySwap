@@ -14,8 +14,8 @@ public class Game {
     public override string ToString(){return Name;}
 }
 static class Catalog {
-    public static string Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ScreenLaunch");
-    static string Data {get{return Path.Combine(Root,"games-v09.xml");}}
+    public static string Root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PrimarySwap");
+    static string Data {get{return Path.Combine(Root,"games.xml");}}
     static System.Xml.Serialization.XmlSerializer serializer=new System.Xml.Serialization.XmlSerializer(typeof(List<Game>));
     public static List<Game> Load(){
         if(!File.Exists(Data))return new List<Game>();

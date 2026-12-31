@@ -16,28 +16,29 @@
 - [AddGame.cs](src/AddGame.cs) — 追加画面や名前取得の際に他のアプリを含むウィンドウタイトル、実行パス、アイコンを参照します。選択したタイトルには利用者名や文書名が含まれる場合があります。保存する登録名を確認してください。
 - [WindowProbe.cs](src/WindowProbe.cs) はウィンドウの位置・大きさと表示先を照合します。画面の画素を取得して判定する仕組みではありません。
 - [Display.cs](src/Display.cs) と [Recovery.cs](src/Recovery.cs) はWindowsの画面構成を取得し、ChangeDisplaySettingsEx でユーザーの表示設定を変更・復元します。強制終了後は手動復元が必要になることがあります。
-- 通常は現在のユーザー権限で動作します。自動起動を選ぶと WScript.Shell を通じてユーザーのスタートアップに ScreenLaunch-Watch.lnk を作成します。無効化すると自分のショートカットを削除します。
+- 通常は現在のユーザー権限で動作します。自動起動を選ぶと WScript.Shell を通じてユーザーのスタートアップに PrimarySwap.lnk を作成します。無効化すると自分のショートカットを削除します。
 
 ## ローカル保存
 
-旧版との互換性のため、%LOCALAPPDATA%\ScreenLaunch を使います。アプリ独自の暗号化はありません。
+保存先は %LOCALAPPDATA%\PrimarySwap です。初回起動時に旧フォルダー %LOCALAPPDATA%\ScreenLaunch から設定と履歴をコピーします。旧データは残ります。旧自動起動リンク ScreenLaunch-Watch.lnk は新しいリンクの確認後に削除します。アプリ独自の暗号化はありません。
 
 | ファイル | 内容 |
 |---|---|
-| games-v09.xml | 登録名、実行パス、画面、復元方式と秒数 |
+| games.xml | 登録名、実行パス、画面、復元方式と秒数 |
 | pending-v09.txt | 切り替え前後の画面名と相対配置・解像度。通常は復元時に削除 |
 | history.txt | 日時、ゲーム名、切り替え結果など。直近200件まで |
 | updates-off.txt / skip-update.txt | 自動確認の停止、スキップ対象のタグ |
 | language.txt / theme.txt | 言語とテーマ |
 | skip-remove-confirmation.txt | 登録削除の確認省略 |
+| .migration-v131 | 初回の移行が完了したことを示す空ファイル |
 | *.tmp / *.bak | 書き込み用の一時データと破損時の退避データ |
 
-[Support.cs](src/Support.cs) の履歴コピーは利用者の操作時にクリップボードへ書き込みます。履歴は消去後も新しく記録されます。登録を消しても過去の履歴は別に残ります。設定をすべて削除する場合は復元完了後に自動起動を解除して終了し、旧版と共有する保存先を確認してください。画像やログを公開する前に個人名、パス、ゲーム名、日時を伏せてください。
+[Support.cs](src/Support.cs) の履歴コピーは利用者の操作時にクリップボードへ書き込みます。履歴は消去後も新しく記録されます。登録を消しても過去の履歴は別に残ります。設定をすべて削除する場合は復元完了後に自動起動を解除して終了し、新旧両方の保存先を確認してください。画像やログを公開する前に個人名、パス、ゲーム名、日時を伏せてください。
 
 ## English
 
 Release-channel builds query api.github.com for noilog/PrimarySwap ownership and latest release details about 15 seconds after launch, every 24 hours and on manual checks. Turn off automatic checks in About. In-flight requests may finish. Default custom builds disable updates. Only approval downloads the asset from github.com. Allowed HTTPS redirect hosts also include release-assets.githubusercontent.com and objects.githubusercontent.com. Requests expose the client IP, request time, resource and app version, without account tokens, game details, history or display data. No analytics, ads or crash reporting are implemented. Update preferences are stored in updates-off.txt and skip-update.txt. A temporary .psupdate- directory next to the executable holds staged files and backups. GitHub digest checks do not constitute an independent publisher signature. The roughly 100 ms poll is local. No packet capture was performed. Following a link, resolving a network shortcut, reading a shared executable or loading its metadata or icon can cause Windows or your browser to contact another system. Shared paths may expose client, authentication or path information. Use trusted local files. OS security checks and clipboard/cloud sync are controlled separately.
 
-Engine and PrimarySwap enumerate process IDs and names and query matching paths. A unique registered executable name is a fallback if path lookup fails, so names can collide. AddGame reads window titles, paths and icons when listing windows or retrieving a title. Review the selected name for personal information. WindowProbe checks bounds, not pixels. Display and Recovery change Windows display settings for the current user. Recovery may require manual intervention. Elevation is normally unnecessary. Optional startup uses WScript.Shell to create or remove ScreenLaunch-Watch.lnk in the user Startup folder.
+Engine and PrimarySwap enumerate process IDs and names and query matching paths. A unique registered executable name is a fallback if path lookup fails, so names can collide. AddGame reads window titles, paths and icons when listing windows or retrieving a title. Review the selected name for personal information. WindowProbe checks bounds, not pixels. Display and Recovery change Windows display settings for the current user. Recovery may require manual intervention. Elevation is normally unnecessary. Optional startup uses WScript.Shell to create or remove PrimarySwap.lnk in the user Startup folder.
 
-The files listed above are stored without app-level encryption under %LOCALAPPDATA%\ScreenLaunch, shared with older versions. They contain game names, paths, monitor choices, restore options, pending layout data, the latest 200 activity events, preferences, temporary files and backups. History is copied to the clipboard only on request. Removing a registration does not erase history. Clear history separately. New events will still be recorded. After restoration, disable startup and quit before removing local data. Redact names, paths and timestamps before sharing.
+The files listed above are stored without app-level encryption under %LOCALAPPDATA%\PrimarySwap. First launch imports settings and history from %LOCALAPPDATA%\ScreenLaunch and records completion in .migration-v131. Old data remains there. The legacy startup link is removed only after checking the new one. They contain game names, paths, monitor choices, restore options, pending layout data, the latest 200 activity events, preferences, temporary files and backups. History is copied to the clipboard only on request. Removing a registration does not erase history. Clear history separately. New events will still be recorded. After restoration, disable startup and quit before removing local data. Redact names, paths and timestamps before sharing.

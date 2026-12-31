@@ -4,7 +4,7 @@ using System.Collections.Generic;
 class Damage{
  static void Main(){
   Catalog.Root=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString())).FullName;
-  string path=Path.Combine(Catalog.Root,"games-v09.xml");
+  string path=Path.Combine(Catalog.Root,"games.xml");
   foreach(string broken in new[]{"<broken","<ArrayOfGame><Game/></ArrayOfGame>","<ArrayOfGame><Game><Name>A</Name><FileName>C:\\dummy.exe</FileName><Seconds>9999999</Seconds></Game></ArrayOfGame>"}){
    File.WriteAllText(path,broken);
    if(Catalog.CheckData(q=>false)||File.ReadAllText(path)!=broken)throw new Exception();

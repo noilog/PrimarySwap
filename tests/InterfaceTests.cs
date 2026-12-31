@@ -108,7 +108,7 @@ partial class PrimarySwap{
             using(var confirm=new RemovalDialog(g.Name))Preview(confirm,"Removal",c=>true);
             using(var offer=new UpdateOffer(new Version(1,4,0)))Preview(offer,"Update",c=>true);
             if(!CheckInfo())return 23;
-            File.Delete(b);File.Delete(link.FullName);File.Delete(Path.Combine(Catalog.Root,"games-v09.xml"));Directory.Delete(Catalog.Root);
+            File.Delete(b);File.Delete(link.FullName);File.Delete(Path.Combine(Catalog.Root,"games.xml"));Directory.Delete(Catalog.Root);
             Console.WriteLine("PASS");return 0;
         }catch(Exception ex){Console.WriteLine(ex);return 99;}
     }

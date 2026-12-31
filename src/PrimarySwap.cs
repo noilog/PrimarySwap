@@ -24,10 +24,15 @@ partial class PrimarySwap:View{
     bool paused,quit,inTick,testing;
     Dictionary<string,Icon> icons=new Dictionary<string,Icon>();
     Game Current{get{return list.SelectedItem as Game;}}
-    string startup=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup),"ScreenLaunch-Watch.lnk");
+    string startup=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup),StartupName);
     static dynamic Link(string file){
         dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         return shell.CreateShortcut(file);
+    }
+    void ReadStartup(){
+        if(!File.Exists(startup)){login.Checked=false;return;}
+        dynamic link=Link(startup);
+        login.Checked=Catalog.Same(link.TargetPath,Application.ExecutablePath)&&link.Arguments=="--tray";
     }
     void Login(){
         try{
@@ -38,7 +43,7 @@ partial class PrimarySwap:View{
             else if(File.Exists(startup))File.Delete(startup);
         }catch{login.Checked=!login.Checked;throw;}
     }
-    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.0"){
+    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.1"){
         testing=test;watch.Persist=!test;games=Catalog.Load();StartPosition=FormStartPosition.CenterScreen;MinimizeBox=true;
         Put(new Surface{Header=true},0,0,864,74);
         Put(new Surface{Logo=true},24,16,42,42);
@@ -81,7 +86,6 @@ partial class PrimarySwap:View{
         map.all=Display.Read();Reload(0);
         if(test)return;
         watch.Log=history.Add;
-        if(File.Exists(startup))Safe(()=>{dynamic l=Link(startup);login.Checked=Catalog.Same(l.TargetPath,Application.ExecutablePath)&&l.Arguments=="--tray";});
         login.Click+=delegate{Safe(Login);};
         var menu=new ContextMenuStrip{Renderer=new MenuStyle()};
         menu.Items.Add(Lang.T("設定を開く"),null,delegate{Reveal();});
@@ -334,11 +338,16 @@ partial class PrimarySwap:View{
                 if(owner||!Updates.Pending(handoff))return 1;
             }else if(!owner){ev.Set();return 0;}
             try{
+                ImportSettings(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ScreenLaunch"), Catalog.Root);
                 Lang.Load();Skin.Load();Recovery.Check(Display.Read,Display.Apply,q=>MessageBox.Show(q,"PrimarySwap",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes);
                 if(!Catalog.CheckData(q=>MessageBox.Show(q,"PrimarySwap",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)==DialogResult.Yes))return 1;
                 using(var f=new PrimarySwap(false)){
                 f.Shown+=delegate{
                     if(handoff!=Guid.Empty)Updates.Confirm(Application.ExecutablePath,handoff);
+                    f.Safe(delegate{
+                        ImportStartup(Environment.GetFolderPath(Environment.SpecialFolder.Startup),Application.ExecutablePath);
+                        f.ReadStartup();
+                    });
                     f.SetupUpdates();
                 };
                 f.timer.Tick+=delegate{if(ev.WaitOne(0))f.Reveal();};
