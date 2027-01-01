@@ -9,9 +9,9 @@ using System.Collections.Generic;
 
 [assembly: AssemblyTitle("PrimarySwap")]
 [assembly: AssemblyProduct("PrimarySwap")]
-[assembly: AssemblyVersion("1.3.2.0")]
-[assembly: AssemblyFileVersion("1.3.2.0")]
-[assembly: AssemblyInformationalVersion("1.3.2")]
+[assembly: AssemblyVersion("1.3.3.0")]
+[assembly: AssemblyFileVersion("1.3.3.0")]
+[assembly: AssemblyInformationalVersion("1.3.3")]
 
 sealed class ActivityLog {
     const int Limit=200;

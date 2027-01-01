@@ -1,4 +1,4 @@
-﻿PrimarySwap 1.3.2   |   Windows 11   |   日本語・English
+﻿PrimarySwap 1.3.3   |   Windows 11   |   日本語・English
 English guide below. Search for [English].
 
 
@@ -26,7 +26,7 @@ English guide below. Search for [English].
 
 公式配布用ビルドは起動約15秒後と以降24時間ごとに GitHub で正式版を確認します。「バージョン情報」で自動確認をオフにできます。手動確認は同じ画面またはトレイの「更新を確認」から行えます。「あとで」は次回の確認まで見送り、「このバージョンをスキップ」はその版の自動通知だけを止めます。
 
-「今すぐ更新」を押したときだけ ZIP を取得し、検証後にトレイへ再起動します。登録したゲームや全画面表示を終了してから実行してください。再起動中は監視が一時停止します。更新に失敗した場合は旧版への復旧を試みます。作業中は電源を切らないでください。自動復旧できなかった場合はアプリを終了し、表示された退避先の .previous ファイルを保全して、公式ZIPを別フォルダーに展開してください。
+「今すぐ更新」を押したときだけ ZIP を取得し、検証後に再起動します。メイン画面を開いていた場合は画面に更新後のバージョンを5秒間表示し、トレイ常駐中は通知でお知らせします。登録したゲームや全画面表示を終了してから実行してください。再起動中は監視が一時停止します。更新に失敗した場合は旧版への復旧を試みます。作業中は電源を切らないでください。自動復旧できなかった場合はアプリを終了し、表示された退避先の .previous ファイルを保全して、公式ZIPを別フォルダーに展開してください。
 
 1.2.2 以前から移行するとき・手動で更新する場合
 トレイから旧版を終了し、新版を別フォルダーに展開して起動します。
@@ -112,6 +112,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 「いいえ」を選ぶと対象ファイルを変更せずに終了します。
 
 主な更新履歴
+1.3.3   更新後にメイン画面を再表示し、更新完了とバージョンをお知らせ
 1.3.2   画面の配色と配置を維持し、一覧やボタンなどの文字を滑らかに表示
 1.3.1   保存先と自動起動名を PrimarySwap に統一。旧設定を自動移行
 1.3.0   GitHub の更新確認、承認後の更新と復旧を追加
@@ -126,7 +127,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 初回は作業中のファイルを保存し、元のメイン画面を確認してからお試しください。
 
 [English]
-PrimarySwap 1.3.2 for Windows 11
+PrimarySwap 1.3.3 for Windows 11
 
 What it does
 PrimarySwap helps with games that always open on the Windows primary display.
@@ -137,7 +138,7 @@ If a game selects its display before detection, switching may be too late.
 
 Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Later defers the prompt until the next check. Skip this version hides only its automatic notification.
 
-Only Update now downloads the ZIP. Close registered games and full-screen apps first. Monitoring pauses briefly during restart in the tray. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
+Only Update now downloads the ZIP. Close registered games and full-screen apps first. Monitoring pauses briefly during restart. An open window returns with the new version shown for five seconds. Tray updates show a notification instead. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
 
 Getting started
 1. Extract PrimarySwap.exe and README.txt into the same folder and run PrimarySwap.exe.
@@ -204,6 +205,7 @@ Archiving the list starts an empty list. After archiving a recovery record, chec
 Choose No to exit without modifying the affected file.
 
 Release highlights
+1.3.3   Restore the open window and show the installed version after updating
 1.3.2   Smooth text in lists, buttons and dialogs while preserving colors and layout
 1.3.1   Migrate settings and startup shortcut to PrimarySwap
 1.3.0   GitHub checks, approved updates and rollback

@@ -1,4 +1,4 @@
-# PrimarySwap 1.3.2
+# PrimarySwap 1.3.3
 
 [日本語](README.md) · English · [Privacy](PRIVACY.md) · [Build](BUILD.md)
 
@@ -18,7 +18,7 @@ When a registered game starts, PrimarySwap temporarily makes its chosen display 
 2. Right-click the ZIP and choose **Extract All**.
 3. Run `PrimarySwap.exe` from the folder containing `README.txt`. Administrator rights are normally unnecessary.
 
-Official version 1.3.2 is unsigned. If Windows warns you, check the source and SHA-256 on the release page. Do not run a file you cannot verify.
+Official version 1.3.3 is unsigned. If Windows warns you, check the source and SHA-256 on the release page. Do not run a file you cannot verify.
 
 ## Set up once
 
@@ -45,9 +45,9 @@ A crash cannot restore the display immediately. Restart PrimarySwap and review t
 
 Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Later defers the prompt until the next check. Skip this version hides only its automatic notification.
 
-Only Update now downloads the ZIP. Close registered games and full-screen apps first. Monitoring pauses briefly during restart in the tray. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
+Only Update now downloads the ZIP. Close registered games and full-screen apps first. Monitoring pauses briefly during restart. An open window returns with the new version shown for five seconds. Tray updates show a notification instead. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
 
-For a manual upgrade, exit the old version from the tray, extract the new ZIP in a separate folder and run PrimarySwap.exe. On first launch, v1.3.2 copies registrations, settings and history from %LOCALAPPDATA%\ScreenLaunch to %LOCALAPPDATA%\PrimarySwap without replacing existing files. The old startup shortcut is migrated too. Use the new version from then on.
+For a manual upgrade, exit the old version from the tray, extract the new ZIP in a separate folder and run PrimarySwap.exe. On first launch, v1.3.3 copies registrations, settings and history from %LOCALAPPDATA%\ScreenLaunch to %LOCALAPPDATA%\PrimarySwap without replacing existing files. The old startup shortcut is migrated too. Use the new version from then on.
 
 To uninstall, disable startup, exit via the tray and remove the extracted files. Review both data folders before deleting any settings or history.
 

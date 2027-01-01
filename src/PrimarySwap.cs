@@ -43,7 +43,7 @@ partial class PrimarySwap:View{
             else if(File.Exists(startup))File.Delete(startup);
         }catch{login.Checked=!login.Checked;throw;}
     }
-    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.2"){
+    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.3"){
         testing=test;watch.Persist=!test;games=Catalog.Load();StartPosition=FormStartPosition.CenterScreen;MinimizeBox=true;
         Put(new Surface{Header=true},0,0,864,74);
         Put(new Surface{Logo=true},24,16,42,42);
@@ -309,6 +309,7 @@ partial class PrimarySwap:View{
         if(disposing && !resourcesReleased){
             // Close() and the outer using block can both call Dispose().
             resourcesReleased=true;if(actions!=null)actions.Dispose();
+            if(noticeTimer!=null)noticeTimer.Dispose();
             if(updateTimer!=null)updateTimer.Dispose();
             timer.Dispose();
             if(watch.Busy)try{watch.Restore();}catch{}
@@ -342,6 +343,7 @@ partial class PrimarySwap:View{
                 Lang.Load();Skin.Load();Recovery.Check(Display.Read,Display.Apply,q=>MessageBox.Show(q,"PrimarySwap",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes);
                 if(!Catalog.CheckData(q=>MessageBox.Show(q,"PrimarySwap",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)==DialogResult.Yes))return 1;
                 using(var f=new PrimarySwap(false)){
+                bool startHidden=StartHidden(args,handoff);
                 f.Shown+=delegate{
                     if(handoff!=Guid.Empty)Updates.Confirm(Application.ExecutablePath,handoff);
                     f.Safe(delegate{
@@ -349,10 +351,11 @@ partial class PrimarySwap:View{
                         f.ReadStartup();
                     });
                     f.SetupUpdates();
+                    if(handoff!=Guid.Empty)f.UpdateComplete(startHidden);
                 };
                 f.timer.Tick+=delegate{if(ev.WaitOne(0))f.Reveal();};
                 if(args.Contains("--paused")){f.paused=true;f.Status();}
-                if(args.Contains("--tray")){f.Opacity=0;f.ShowInTaskbar=false;f.Shown+=delegate{f.Hide();f.Opacity=1;f.ShowInTaskbar=true;};}
+                if(startHidden){f.Opacity=0;f.ShowInTaskbar=false;f.Shown+=delegate{f.Hide();f.Opacity=1;f.ShowInTaskbar=true;};}
                 Application.Run(f);
             }}catch(OperationCanceledException){return 1;}catch(Exception e){MessageBox.Show(e.Message,"PrimarySwap");return 1;}
         }

@@ -46,6 +46,13 @@ class UpdateTests {
         }
         var root=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),"PS-Test-"+Guid.NewGuid().ToString("N"))).FullName;
         Catalog.Root=root;
+        var transaction=Guid.NewGuid();
+        Assert(PrimarySwap.StartHidden(new[]{"--tray"},Guid.Empty),"normal tray launch");
+        Assert(!PrimarySwap.StartHidden(new[]{"--tray"},transaction),"legacy update visible");
+        foreach(bool visible in new[]{true,false})foreach(bool paused in new[]{true,false}){
+            var options=PrimarySwap.RestartMode(visible,paused).Split(' ');
+            Assert(PrimarySwap.StartHidden(options,transaction)==!visible&&(Array.IndexOf(options,"--paused")>=0)==paused,"restart visibility and pause "+visible+" "+paused);
+        }
         Assert(PrimarySwap.SafeToOffer(false,false,false,false,false),"idle");
         for(int i=0;i<5;i++)Assert(!PrimarySwap.SafeToOffer(i==0,i==1,i==2,i==3,i==4),"busy guard "+i);
         var data=Package(false);

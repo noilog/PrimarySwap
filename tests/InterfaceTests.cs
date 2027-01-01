@@ -94,6 +94,15 @@ partial class PrimarySwap{
                 f.Reload(0);if(f.configured.Count!=0||f.map.selected!=null)return 14;
                 f.map.all=screens;f.Current.Name=Lang.T("ゲームの例");f.SelectGame();
                 Preview(f,"Pending",c=>!(c is Welcome));
+                f.UpdateComplete(false);
+                if(!f.updateNotice.Text.Contains(Updates.Current.ToString())||f.noticeTimer.Interval!=5000)return 81;
+                Preview(f,"Updated",c=>!(c is Welcome));
+                f.noticeTimer.Interval=50;
+                var deadline=Stopwatch.StartNew();
+                while(f.noticeTimer.Enabled&&deadline.ElapsedMilliseconds<2000){
+                    Application.DoEvents();System.Threading.Thread.Sleep(10);
+                }
+                if(f.noticeTimer.Enabled||f.updateNotice.Text.Length!=0)return 82;
                 f.Assign(g.Target);if(f.configured.Count!=1||Catalog.Load()[0].Target!=g.Target||!f.pause.Enabled)return 15;
                 f.Commit(new List<Game>{g,new Game{Name=Lang.T("追加中"),FileName=b}},1);
                 if(f.configured.Count!=1||f.configured[0]!=g||Ready(f.Current))return 16;

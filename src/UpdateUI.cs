@@ -27,7 +27,7 @@ sealed class UpdateOffer:View {
         L(en?"A PrimarySwap update is available":"PrimarySwap の新しいバージョンがあります",36,29,451,34,18,true);
         L((en?"Current version   ":"現在のバージョン　")+Updates.Current,36,72,450,26,15);
         L((en?"New version       ":"最新のバージョン　")+version,36,103,450,26,15,true).ForeColor=Skin.Accent;
-        L(en?"Download from GitHub and restart in the tray. Monitoring will pause briefly.":"GitHub から取得し、トレイに再起動します。\n再起動中は監視が一時停止します。",36,138,450,52,14);
+        L(en?"Download from GitHub and restart PrimarySwap. Monitoring will pause briefly.":"GitHub から取得し、再起動します。\n再起動中は監視が一時停止します。",36,138,450,52,14);
         B(en?"Skip this version":"このバージョンをスキップ",18,221,211,()=>DialogResult=DialogResult.Ignore);
         CancelButton=B(en?"Later":"あとで",239,221,98,()=>DialogResult=DialogResult.Cancel);
         B(en?"Update now":"今すぐ更新",347,221,158,()=>DialogResult=DialogResult.Yes,true);
@@ -84,8 +84,42 @@ partial class PrimarySwap {
         if(Visible)MessageBox.Show(this,text,"PrimarySwap",MessageBoxButtons.OK,MessageBoxIcon.Information);
         else MessageBox.Show(text,"PrimarySwap",MessageBoxButtons.OK,MessageBoxIcon.Information);
     }
+    // Older updaters always passed --tray, even for an open window.
+    internal static bool StartHidden(string[] args,Guid handoff){
+        return handoff==Guid.Empty?args.Contains("--tray"):args.Contains("--keep-tray");
+    }
+    internal static string RestartMode(bool visible,bool paused){
+        return (visible?"--show":"--tray --keep-tray")+(paused?" --paused":"");
+    }
+    Label updateNotice;
+    Timer noticeTimer;
+    void Notice(string text){
+        if(updateNotice==null){
+            if(text==null)return;
+            updateNotice=L("",26,432,394,40,15,true);
+            updateNotice.TextAlign=ContentAlignment.MiddleCenter;
+        }
+        updateNotice.Text=text;
+        updateNotice.Visible=text!=null;
+        if(text!=null){
+            updateNotice.BackColor=Skin.Tint;
+            updateNotice.ForeColor=Skin.Accent;
+            updateNotice.BringToFront();
+            updateNotice.Refresh();
+        }
+    }
+    void UpdateComplete(bool hidden){
+        string message=U("バージョン "+Updates.Current+" に更新しました","Updated to version "+Updates.Current);
+        if(hidden){tray.ShowBalloonTip(5000,"PrimarySwap",message,ToolTipIcon.Info);return;}
+        Notice(message);
+        noticeTimer=new Timer{Interval=5000};
+        noticeTimer.Tick+=delegate{noticeTimer.Stop();Notice(null);};
+        noticeTimer.Start();
+        Activate();
+    }
     void ProgressText(string message){
         if(!Live)return;
+        if(downloading)Notice(message);
         Text=message==null?"PrimarySwap "+Updates.Current:"PrimarySwap · "+message;
         if(tray!=null)tray.Text=message==null?"PrimarySwap  "+state.Text:"PrimarySwap · "+message;
     }
@@ -142,6 +176,7 @@ partial class PrimarySwap {
                 if(Live)Info(U("ゲーム開始または画面変更のため更新を中止しました。","Update cancelled because a game started or the display changed."));
                 return;
             }
+            ProgressText(U("更新しています…","Installing update…"));
             InstallReady(dir);
         }catch(Updates.RestoreFailedException e){
             Info(U("自動復旧できませんでした。終了後、次のフォルダーの .previous ファイルを確認してください。\n","Automatic recovery failed. Exit and check .previous files in:\n")+e.Message);
@@ -154,7 +189,7 @@ partial class PrimarySwap {
         timer.Stop();
         try{
             var id=Guid.ParseExact(Path.GetFileName(dir).Substring(".psupdate-".Length),"N");
-            Updates.Install(dir,exe,()=>Updates.StartVerified(exe,id,30000,paused?"--tray --paused":"--tray"));
+            Updates.Install(dir,exe,()=>Updates.StartVerified(exe,id,30000,RestartMode(Visible,paused)));
         }catch(Updates.RestoreFailedException){throw;}
         catch{Updates.Clean(dir);throw;}
         finally{if(Live)timer.Start();}
