@@ -136,6 +136,14 @@ static class Processes {
 class Watcher {
     public Action<string> Log=delegate{};
     string activeName;
+    internal string ActiveName=>activeName;
+    internal object Session=>original;
+    internal bool ReadyForUpdate(object approved){
+        if(!Busy)return true;
+        if(approved==null||approved!=Session||applying||LayoutChanged())return false;
+        Restore();
+        return !Busy;
+    }
     static string Number(Display d){return d.name.Substring(d.name.LastIndexOf("DISPLAY",StringComparison.Ordinal)+7);}
     void Event(string text){Log(Lang.T("【")+activeName+Lang.T("】 ")+text);}
     HashSet<uint> seen=new HashSet<uint>();

@@ -20,6 +20,36 @@ static class UpdatePrefs {
     internal static void Skip(string tag){Directory.CreateDirectory(Catalog.Root);File.WriteAllText(SkipFile,tag);}
 }
 
+// A notice remembers only a version, never a URL or unverified download.
+sealed class NoticeGate {
+    static string FileName=>Path.Combine(Catalog.Root,"update-notice.txt");
+    internal string Tag{get;private set;}
+    internal bool Sent{get;private set;}
+    long since=-1;
+    internal void Reset(){since=-1;}
+    internal void Load(){
+        try{
+            var line=File.ReadAllText(FileName).Split(' ');
+            if(line.Length!=2||!Version.TryParse(line[1].TrimStart('v'),out var v)||v<=Updates.Current)return;
+            Tag=line[1];Sent=line[0]=="sent";
+        }catch(IOException){}catch(UnauthorizedAccessException){}
+    }
+    internal void Record(string tag,bool sent){
+        if(Tag==tag&&Sent==sent)return;
+        Tag=tag;Sent=sent;
+        try{
+            Directory.CreateDirectory(Catalog.Root);
+            if(tag==null)File.Delete(FileName);
+            else File.WriteAllText(FileName,(sent?"sent ":"pending ")+tag);
+        }catch(IOException){}catch(UnauthorizedAccessException){}
+    }
+    internal bool Ready(bool quiet,long now){
+        if(!quiet){Reset();return false;}
+        if(since<0)since=now;
+        return Tag!=null&&!Sent&&now-since>=60000;
+    }
+}
+
 sealed class UpdateOffer:View {
     internal UpdateOffer(Version version):base(524,282,Lang.T("更新を確認")){
         bool en=Lang.English;
@@ -35,37 +65,71 @@ sealed class UpdateOffer:View {
 }
 
 partial class WindowProbe {
+    [DllImport("shell32.dll")] static extern int SHQueryUserNotificationState(out int state);
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern IntPtr GetShellWindow();
     [DllImport("user32.dll")] static extern IntPtr GetDesktopWindow();
-    internal static bool Fullscreen(){
-        var w=GetForegroundWindow();
+    [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr window,uint flags);
+    [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr window,System.Text.StringBuilder name,int size);
+    static bool CoversScreen(IntPtr w,Rectangle b){
         if(w==IntPtr.Zero||w==GetShellWindow()||w==GetDesktopWindow()||IsIconic(w))return false;
-        if(!GetWindowRect(w,out var rect))return false;
-        var b=Screen.FromHandle(w).Bounds;
-        return rect.left<=b.Left+1&&rect.top<=b.Top+1&&rect.right>=b.Right-1&&rect.bottom>=b.Bottom-1;
+        if(!GetWindowRect(w,out var rect))return true;
+        if(rect.left>b.Left+1||rect.top>b.Top+1||rect.right<b.Right-1||rect.bottom<b.Bottom-1)return false;
+        var name=new System.Text.StringBuilder(128);
+        GetClassName(w,name,name.Capacity);
+        return name.ToString()!="WorkerW"&&name.ToString()!="Progman";
+    }
+    internal static bool Fullscreen(){
+        // Respect Windows presentation, full-screen and quiet modes as well.
+        if(SHQueryUserNotificationState(out var state)!=0||state!=5)return true;
+        var w=GetForegroundWindow();
+        if(w==IntPtr.Zero)return true;
+        if(CoversScreen(w,Screen.FromHandle(w).Bounds))return true;
+        foreach(var screen in Screen.AllScreens){
+            var b=screen.Bounds;
+            var center=WindowFromPoint(new Point(b.Left+b.Width/2,b.Top+b.Height/2));
+            if(CoversScreen(GetAncestor(center,2),b))return true;
+        }
+        return false;
     }
 }
 
 partial class PrimarySwap {
     Timer updateTimer;
     DateTime nextCheck;
-    bool checking,downloading,installed,showingOffer,announced;
+    bool checking,downloading,installed,showingOffer;
+    readonly NoticeGate noticeGate=new NoticeGate();
+    readonly System.Diagnostics.Stopwatch noticeClock=System.Diagnostics.Stopwatch.StartNew();
+    Button aboutButton;
+    void RefreshUpdateBadge(){
+        bool available=Updates.Official&&UpdatePrefs.Auto&&noticeGate.Tag!=null&&noticeGate.Tag!=UpdatePrefs.Skipped;
+        aboutButton.Text=available?U("更新あり","Update ready"):Lang.T("バージョン情報");
+    }
     Updates.Candidate offer;
     static string U(string jp,string en)=>Lang.English?en:jp;
     bool Live=>!quit&&!Disposing&&!IsDisposed&&IsHandleCreated;
     void SetupUpdates(){
+        if(!Updates.Official)return;
+        noticeGate.Load();
+        RefreshUpdateBadge();
         nextCheck=DateTime.UtcNow.AddSeconds(15);
         updateTimer=new Timer{Interval=5000};
         updateTimer.Tick+=delegate{
-            if(!Live||!Updates.Official||checking||downloading||showingOffer||asleep)return;
-            if(!UpdatePrefs.Auto){offer=null;return;}
+            if(checking||downloading||showingOffer){noticeGate.Reset();return;}
+            if(!Live||asleep){noticeGate.Reset();return;}
+            if(!UpdatePrefs.Auto){
+                noticeGate.Reset();return;
+            }
             if(DateTime.UtcNow>=nextCheck){CheckOnline(false);return;}
-            if(offer==null||announced||!Enabled||!Quiet())return;
-            announced=true;
-            if(Visible&&ContainsFocus)OpenOffer();
-            else tray.ShowBalloonTip(8000,"PrimarySwap "+offer.Version,
-                U("更新があります。クリックすると詳細を表示します。","Update available. Click to review."),ToolTipIcon.Info);
+            if(offer==null||noticeGate.Sent||noticeGate.Tag==null||noticeGate.Tag==UpdatePrefs.Skipped)return;
+            if(!noticeGate.Ready(Enabled&&Quiet(),noticeClock.ElapsedMilliseconds))return;
+            // Keep the settings badge even when Windows suppresses the balloon.
+            if(!Visible||!ContainsFocus){
+                tray.ShowBalloonTip(8000,"PrimarySwap "+noticeGate.Tag,
+                    U("更新があります。クリックすると詳細を表示します。","Update available. Click to review."),ToolTipIcon.Info);
+            }
+            noticeGate.Record(noticeGate.Tag,true);
         };
         updateTimer.Start();
     }
@@ -75,7 +139,7 @@ partial class PrimarySwap {
     bool Quiet(){
         try{
             return SafeToOffer(inTick||watch.Busy,asleep||changed||resumed,
-                File.Exists(Path.Combine(Catalog.Root,"pending-v09.txt")),Processes.Scan(configured).Count!=0,WindowProbe.Fullscreen());
+                File.Exists(Path.Combine(Catalog.Root,"pending-v09.txt")),Processes.Scan(games).Count!=0,WindowProbe.Fullscreen());
         }
         catch{return false;}
     }
@@ -131,6 +195,7 @@ partial class PrimarySwap {
     }
     async void CheckOnline(bool manual){
         checking=true;
+        if(!manual)nextCheck=DateTime.UtcNow.AddHours(24);
         string progress=U("更新を確認中…","Checking for updates…");
         if(manual)ProgressText(progress);
         try{
@@ -138,44 +203,61 @@ partial class PrimarySwap {
             if(!Live||(!manual&&!UpdatePrefs.Auto))return;
             if(manual)ProgressText(null);
             offer=Updates.Notify(item,manual,UpdatePrefs.Auto,UpdatePrefs.Skipped)?item:null;
-            announced=false;
+            if(offer==null)noticeGate.Record(null,false);
+            else if(!manual&&noticeGate.Tag!=offer.Tag){
+                noticeGate.Reset();
+                noticeGate.Record(offer.Tag,false);
+            }
+            RefreshUpdateBadge();
             if(manual){
                 if(offer==null)Info(U("最新バージョンです。","PrimarySwap is up to date."));
                 else OpenOffer();
             }
         }catch(Exception){
             if(manual)ProgressText(null);
+            if(!manual&&noticeGate.Tag!=null&&!noticeGate.Sent)nextCheck=DateTime.UtcNow.AddMinutes(15);
             if(manual&&Live)Info(U("更新を確認できませんでした。接続と GitHub の配布状況をご確認ください。","Could not check for updates. Check your connection and the GitHub release."));
-        }finally{if(manual&&!downloading)ProgressText(null);checking=false;nextCheck=DateTime.UtcNow.AddHours(24);}
+        }finally{if(manual&&!downloading)ProgressText(null);checking=false;}
     }
     async void OpenOffer(){
         if(!Live||offer==null||showingOffer||downloading||!Enabled)return;
-        if(!Quiet()){
-            announced=false;
-            Info(U("ゲームまたは全画面表示を終了し、画面の復元後に再度お試しください。","Close games and full-screen apps and wait for display restoration before retrying."));
-            return;
-        }
         var item=offer;
         showingOffer=true;
         try{
+            noticeGate.Record(item.Tag,true);
+            RefreshUpdateBadge();
             DialogResult choice;
             using(var dialog=new UpdateOffer(item.Version)){
                 if(!Visible)dialog.StartPosition=FormStartPosition.CenterScreen;
                 choice=Visible?dialog.ShowDialog(this):dialog.ShowDialog();
             }
             offer=null;
-            if(choice==DialogResult.Ignore){UpdatePrefs.Skip(item.Tag);return;}
+            if(choice==DialogResult.Ignore){UpdatePrefs.Skip(item.Tag);noticeGate.Record(null,false);RefreshUpdateBadge();return;}
             if(choice!=DialogResult.Yes||!Live)return;
-            if(!Quiet()){Info(U("ゲームまたは画面切り替えを検出したため更新を中止しました。","Update cancelled because the display or game state changed."));return;}
+            if(!StableForUpdate())return;
+            object approved=watch.Session;
+            if(approved!=null){
+                string question=U("「"+watch.ActiveName+"」を監視しています。\n\n更新前に元のメインモニターに戻し、このゲームの今回の監視を終了します。ゲームの表示が変わる場合があります。\n\n更新を続けますか？",
+                    "Monitoring "+watch.ActiveName+".\n\nUpdating restores the original primary monitor and ends monitoring for this game session. This may affect the game display.\n\nContinue?");
+                if(MessageBox.Show(Visible?this:null,question,"PrimarySwap",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes||!Live)return;
+            }
             downloading=true;
             ProgressText(U("更新をダウンロード中…","Downloading update…"));
             string dir=await Task.Run(()=>Updates.Download(item));
             ProgressText(null);
-            if(!Live||!Quiet()){
-                Updates.Clean(dir);
-                if(Live)Info(U("ゲーム開始または画面変更のため更新を中止しました。","Update cancelled because a game started or the display changed."));
-                return;
-            }
+            bool ready=false;
+            try{
+                if(!Live||!StableForUpdate())return;
+                try{
+                    if(!watch.ReadyForUpdate(approved)){
+                        Info(U("監視状態が変わりました。更新をやり直してください。","Monitoring changed. Please retry the update."));return;
+                    }
+                    history.Flush();
+                }catch(Exception){
+                    Info(U("メインモニターを復元できなかったため、更新を中止しました。画面設定をご確認ください。","Could not restore the primary monitor. Update cancelled. Check your display settings."));return;
+                }
+                ready=true;
+            }finally{if(!ready)Updates.Clean(dir);}
             ProgressText(U("更新しています…","Installing update…"));
             InstallReady(dir);
         }catch(Updates.RestoreFailedException e){
@@ -183,6 +265,11 @@ partial class PrimarySwap {
         }catch(Exception){
             Info(U("更新できませんでした。現在のバージョンを引き続き使用します。","Update failed. Continuing with the current version."));
         }finally{if(downloading)ProgressText(null);downloading=false;showingOffer=false;}
+    }
+    bool StableForUpdate(){
+        if(!inTick&&!asleep&&!changed&&!resumed&&(watch.Busy||!File.Exists(Path.Combine(Catalog.Root,"pending-v09.txt"))))return true;
+        Info(U("画面の切り替えや復元が完了してから、もう一度お試しください。","Wait for display changes or restoration to finish, then retry."));
+        return false;
     }
     void InstallReady(string dir){
         var exe=Application.ExecutablePath;

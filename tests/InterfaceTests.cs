@@ -135,6 +135,7 @@ partial class PrimarySwap{
         saved.Add(Lang.T("【星環の城】 メインモニターを 1 から 2 に変更"));
         saved.Add(Lang.T("【星環の城】 指定先で全画面表示を2秒間確認"));
         saved.Add(Lang.T("【星環の城】 メインモニターを 1 に復元"));
+        using(var available=new AboutWindow("v1.4.0"))Preview(available,"UpdateBadge",c=>true);
         using(var a=new AboutWindow())using(var h=new HistoryWindow(saved)){
             Preview(a,"About",c=>true);Preview(h,"History",c=>true);
         }

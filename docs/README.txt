@@ -1,4 +1,4 @@
-﻿PrimarySwap 1.3.4   |   Windows 11   |   日本語・English
+﻿PrimarySwap 1.3.5   |   Windows 11   |   日本語・English
 English guide below. Search for [English].
 
 
@@ -24,9 +24,9 @@ English guide below. Search for [English].
 手動で戻すには、Windows の「設定」→「システム」→「ディスプレイ」で元の画面を選び、
 「マルチ ディスプレイ」の「これをメイン ディスプレイにする」をオンにします。
 
-公式配布用ビルドは起動約15秒後と以降24時間ごとに GitHub で正式版を確認します。「バージョン情報」で自動確認をオフにできます。手動確認は同じ画面またはトレイの「更新を確認」から行えます。「あとで」は次回の確認まで見送り、「このバージョンをスキップ」はその版の自動通知だけを止めます。
+公式配布用ビルドは起動約15秒後と以降24時間ごとに GitHub で正式版を確認します。「バージョン情報」で自動確認をオフにできます。手動確認は同じ画面またはトレイの「更新を確認」から行えます。登録ゲームや全画面表示を検出中は自動通知を保留し、解除後60秒間待機します。保留状態は再起動後も引き継ぎます。自動通知は各版につき1回です。設定画面では「更新あり」から確認できます。「あとで」は画面を閉じ、「このバージョンをスキップ」はその版の自動案内を止めます。
 
-「今すぐ更新」を押したときだけ ZIP を取得し、検証後に再起動します。メイン画面を開いていた場合は画面に更新後のバージョンを5秒間表示し、トレイ常駐中は通知でお知らせします。登録したゲームや全画面表示を終了してから実行してください。再起動中は監視が一時停止します。更新に失敗した場合は旧版への復旧を試みます。作業中は電源を切らないでください。自動復旧できなかった場合はアプリを終了し、表示された退避先の .previous ファイルを保全して、公式ZIPを別フォルダーに展開してください。
+「今すぐ更新」を押したときだけ ZIP を取得し、検証後に再起動します。メイン画面を開いていた場合は画面に更新後のバージョンを5秒間表示し、トレイ常駐中は通知でお知らせします。ゲームや全画面アプリの使用中も手動更新できます。元のメインモニターへの復元待ちの場合は、確認に同意すると復元してから更新します。ゲームの表示が変わる場合があります。復元に失敗した場合は更新を中止します。再起動中は監視が一時停止します。更新に失敗した場合は旧版への復旧を試みます。作業中は電源を切らないでください。自動復旧できなかった場合はアプリを終了し、表示された退避先の .previous ファイルを保全して、公式ZIPを別フォルダーに展開してください。
 
 1.2.2 以前から移行するとき・手動で更新する場合
 トレイから旧版を終了し、新版を別フォルダーに展開して起動します。
@@ -112,6 +112,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 「いいえ」を選ぶと対象ファイルを変更せずに終了します。
 
 主な更新履歴
+1.3.5   ゲーム中の手動更新に対応。自動通知はプレイ終了後まで保留
 1.3.4   DirectWrite で文字の読みやすさを改善。チェック欄の背景色を修正
 1.3.3   更新後にメイン画面を再表示し、更新完了とバージョンをお知らせ
 1.3.2   画面の配色と配置を維持し、一覧やボタンなどの文字を滑らかに表示
@@ -128,7 +129,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 初回は作業中のファイルを保存し、元のメイン画面を確認してからお試しください。
 
 [English]
-PrimarySwap 1.3.4 for Windows 11
+PrimarySwap 1.3.5 for Windows 11
 
 What it does
 PrimarySwap helps with games that always open on the Windows primary display.
@@ -137,9 +138,9 @@ It restores the original primary display after launch. This affects Windows as a
 It does not move a running game. Games that save their own display choice may ignore this change.
 If a game selects its display before detection, switching may be too late.
 
-Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Later defers the prompt until the next check. Skip this version hides only its automatic notification.
+Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Automatic notices wait for 60 quiet seconds after registered games or full-screen activity. Pending notices survive restarts. Each release is announced once and remains accessible via Update ready. Later dismisses the dialog. Skip this version hides automatic notices for that release.
 
-Only Update now downloads the ZIP. Close registered games and full-screen apps first. Monitoring pauses briefly during restart. An open window returns with the new version shown for five seconds. Tray updates show a notification instead. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
+Only Update now downloads the ZIP. Manual updates are available during games and full-screen activity. If a display change is pending, confirm to restore the primary monitor first. This may affect the game display. A failed restoration cancels the update. Monitoring pauses briefly during restart. An open window returns with the new version shown for five seconds. Tray updates show a notification instead. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
 
 Getting started
 1. Extract PrimarySwap.exe and README.txt into the same folder and run PrimarySwap.exe.
@@ -206,6 +207,7 @@ Archiving the list starts an empty list. After archiving a recovery record, chec
 Choose No to exit without modifying the affected file.
 
 Release highlights
+1.3.5   Allow manual updates during games and defer automatic notices
 1.3.4   Improve text rendering with DirectWrite and fix checkbox backgrounds
 1.3.3   Restore the open window and show the installed version after updating
 1.3.2   Smooth text in lists, buttons and dialogs while preserving colors and layout

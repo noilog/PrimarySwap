@@ -43,7 +43,7 @@ partial class PrimarySwap:View{
             else if(File.Exists(startup))File.Delete(startup);
         }catch{login.Checked=!login.Checked;throw;}
     }
-    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.4"){
+    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.5"){
         testing=test;watch.Persist=!test;games=Catalog.Load();StartPosition=FormStartPosition.CenterScreen;MinimizeBox=true;
         Put(new Surface{Header=true},0,0,864,74);
         Put(new Surface{Logo=true},24,16,42,42);
@@ -75,7 +75,7 @@ partial class PrimarySwap:View{
         edit=B(Lang.T("ゲームの設定"),677,352,139,Edit);
         login=Put(new LoginSwitch{Text=Lang.T("Windows にサインインしたら自動で監視を開始"),Cursor=Cursors.Hand},26,432,394,40,14);
         B(Lang.T("動作履歴"),424,433,95,()=>OpenDetails(true));
-        B(Lang.T("バージョン情報"),529,433,133,()=>OpenDetails(false));
+        aboutButton=B(Lang.T("バージョン情報"),529,433,133,()=>OpenDetails(false));
         B(Lang.T("モニター番号を表示"),672,433,168,Identify);
         dropZone=Put(new Welcome{DropZone=true,Cursor=Cursors.Hand,AccessibleName=Lang.T("ゲームを追加")},41,164,248,227);
         guide=Put(new Welcome(),346,202,477,199);
@@ -98,7 +98,7 @@ partial class PrimarySwap:View{
         RemovalDialog.AddReset(menu);
         menu.Items.Add(Lang.T("終了"),null,delegate{quit=true;Close();});
         tray=new NotifyIcon{Icon=Icon,ContextMenuStrip=menu,Text="PrimarySwap",Visible=true};
-        tray.BalloonTipClicked+=delegate{if(offer!=null)OpenOffer();};
+        tray.BalloonTipClicked+=delegate{if(offer!=null&&!checking&&UpdatePrefs.Auto)OpenOffer();};
         Status();tray.DoubleClick+=delegate{Reveal();};
         timer.Tick+=delegate{Poll();};
         Shown+=delegate{history.Add("PrimarySwap "+Application.ProductVersion+Lang.T(" 起動　監視対象 ")+configured.Count+Lang.T(" 件"));history.Flush();timer.Start();};
@@ -250,8 +250,8 @@ partial class PrimarySwap:View{
         if(m.Msg==0x7e)changed=true;
         if(m.Msg==0x218){
             int code=m.WParam.ToInt32();
-            if(code==4)asleep=true;
-            if(code==7||code==18){asleep=false;resumed=true;}
+            if(code==4){asleep=true;noticeGate.Reset();}
+            if(code==7||code==18){noticeGate.Reset();asleep=false;resumed=true;}
         }
         base.WndProc(ref m);
     }

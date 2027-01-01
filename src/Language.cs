@@ -222,6 +222,6 @@ partial class PrimarySwap{
         foreach(ToolStripItem item in actions.Items)if(!(item is ToolStripSeparator))item.Text=Lang.Switch(item.Text);
         if(tray!=null)foreach(ToolStripItem item in tray.ContextMenuStrip.Items)item.Text=Lang.Switch(item.Text);
         if(nameBox!=null)nameBox.AccessibleName=Lang.T("ゲーム名");
-        SelectGame();Invalidate(true);
+        RefreshUpdateBadge();SelectGame();Invalidate(true);
     }
 }

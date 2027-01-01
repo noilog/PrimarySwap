@@ -9,9 +9,9 @@ using System.Collections.Generic;
 
 [assembly: AssemblyTitle("PrimarySwap")]
 [assembly: AssemblyProduct("PrimarySwap")]
-[assembly: AssemblyVersion("1.3.4.0")]
-[assembly: AssemblyFileVersion("1.3.4.0")]
-[assembly: AssemblyInformationalVersion("1.3.4")]
+[assembly: AssemblyVersion("1.3.5.0")]
+[assembly: AssemblyFileVersion("1.3.5.0")]
+[assembly: AssemblyInformationalVersion("1.3.5")]
 
 sealed class ActivityLog {
     const int Limit=200;
@@ -76,11 +76,12 @@ class HistoryWindow:View{
 }
 class AboutWindow:View{
     public bool CheckRequested;
-    public AboutWindow():base(558,429,Lang.T("バージョン情報")){
+    public AboutWindow():this(null){}
+    internal AboutWindow(string available):base(558,429,Lang.T("バージョン情報")){
         Put(new Surface(),20,18,518,255);
         Put(new Surface{Logo=true},42,38,52,52);
         L("PrimarySwap",109,34,380,37,23,true);
-        L(Lang.T("バージョン ")+Application.ProductVersion,109,71,400,24,14).ForeColor=Skin.Muted;
+        L(Lang.T("バージョン ")+Application.ProductVersion+(available==null?"":(Lang.English?"   Update: ":"   更新あり  ")+available),109,71,400,24,14).ForeColor=Skin.Muted;
         L(Lang.T("毎回メインモニターで開くゲーム向け"),42,112,475,33,17,true);
         L(Lang.T("ゲームの起動を検出すると、Windows のメインモニターを一時的に変更します。起動済みのゲームは移動しません。"),42,150,466,63,15);
         L(Lang.T("動作確認環境　Windows 11"),42,221,473,33,14).ForeColor=Skin.Muted;
@@ -100,8 +101,9 @@ partial class PrimarySwap{
     readonly ActivityLog history=new ActivityLog(Catalog.Root);
     void OpenDetails(bool showHistory){
         if(!Visible)Reveal();
-        using(View v=showHistory?(View)new HistoryWindow(history):new AboutWindow()){
+        using(View v=showHistory?(View)new HistoryWindow(history):new AboutWindow(UpdatePrefs.Auto&&noticeGate.Tag!=UpdatePrefs.Skipped?noticeGate.Tag:null)){
             v.ShowDialog(this);
+            RefreshUpdateBadge();
             if(v is AboutWindow about&&about.CheckRequested)ManualCheck();
         }
     }

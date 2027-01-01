@@ -26,6 +26,15 @@ class Verify {
         var none=new Dictionary<uint,Game>();
         var w=Start();w.Tick(Run());w.Tick(none);Assert(!w.Busy&&live[0].main&&count==2,"game exit during launch");
         w=Start();w.Tick(Run());w.Tick(Run());Assert(w.Busy&&count==1,"wait for exit");w.Restore();w.Restore();Assert(count==2,"stop twice");
+        w=Start();Assert(w.ReadyForUpdate(null)&&count==0,"idle manual update");
+        w.Tick(Run());var approval=w.Session;
+        Assert(!w.ReadyForUpdate(null)&&w.Busy&&count==1,"no approval leaves monitoring intact");
+        Assert(w.ReadyForUpdate(approval)&&live[0].main&&!w.Busy&&count==2,"restore before update");
+        w.Tick(none);w.Tick(Run());
+        Assert(!w.ReadyForUpdate(approval)&&w.Busy,"reject stale approval");
+        w.Apply=(a,b)=>{throw new IOException();};
+        Throws(()=>w.ReadyForUpdate(w.Session),"failed restore blocks update");
+        w.Apply=Apply;w.Restore();
         w=Start();double age=89.9;w.Elapsed=()=>age;w.Tick(Run(0));w.Tick(Run(0));Assert(w.Busy,"before 90s");age=90;w.Tick(Run(0));Assert(!w.Busy&&live[0].main,"90s fallback");
         w=Start();age=2;w.Elapsed=()=>age;w.Tick(Run(3));w.Tick(Run(3));Assert(w.Busy,"before delay");age=3;w.Tick(Run(3));Assert(!w.Busy&&live[0].main,"delay reached");
         w=Start();var both=Run();both.Add(55,new Game{Target=D(2).name});w.Tick(both);w.Tick(both);w.Tick(none);Assert(!w.Busy&&count==2,"simultaneous launches");

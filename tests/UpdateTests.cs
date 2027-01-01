@@ -46,6 +46,18 @@ class UpdateTests {
         }
         var root=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),"PS-Test-"+Guid.NewGuid().ToString("N"))).FullName;
         Catalog.Root=root;
+        var gate=new NoticeGate();
+        gate.Record("v99.0.0",false);
+        Assert(!gate.Ready(false,0)&&!gate.Ready(true,1000)&&!gate.Ready(true,60999),"60 second quiet period");
+        Assert(!gate.Ready(false,61000)&&!gate.Ready(true,62000)&&!gate.Ready(true,121999)&&gate.Ready(true,122000),"game restarts countdown");
+        gate=new NoticeGate();gate.Load();
+        Assert(gate.Tag=="v99.0.0"&&!gate.Ready(true,0)&&gate.Ready(true,60000),"pending survives restart");
+        gate.Record(gate.Tag,true);
+        gate=new NoticeGate();gate.Load();
+        Assert(gate.Sent&&!gate.Ready(true,0)&&!gate.Ready(true,86400000),"one notice per version");
+        gate.Record("v99.0.1",false);
+        Assert(gate.Ready(true,86400001),"new release eligible");
+        gate.Record(null,false);
         var transaction=Guid.NewGuid();
         Assert(PrimarySwap.StartHidden(new[]{"--tray"},Guid.Empty),"normal tray launch");
         Assert(!PrimarySwap.StartHidden(new[]{"--tray"},transaction),"legacy update visible");

@@ -2,7 +2,7 @@
 
 ## 通信の範囲
 
-[更新処理](src/Updates.cs) と [通知・設定](src/UpdateUI.cs) は、公式配布用ビルドで起動約15秒後と以降24時間ごと、または手動操作時に api.github.com に接続します。対象は noilog/PrimarySwap の所有者情報と最新の正式リリースです。「バージョン情報」で自動確認をオフにできます。実行中の通信は完了する場合があります。通常の独自ビルドは更新機能が無効です。
+[更新処理](src/Updates.cs) と [通知・設定](src/UpdateUI.cs) は、公式配布用ビルドで起動約15秒後と以降24時間ごと（保留中の更新確認に失敗した場合は15分後に再試行）、または手動操作時に api.github.com に接続します。対象は noilog/PrimarySwap の所有者情報と最新の正式リリースです。「バージョン情報」で自動確認をオフにできます。実行中の通信は完了する場合があります。通常の独自ビルドは更新機能が無効です。
 
 利用者が「今すぐ更新」を選んだ場合に限り github.com から ZIP を取得します。HTTPS の転送先は GitHub の上記ホスト、release-assets.githubusercontent.com、objects.githubusercontent.com に限定します。接続先には送信元IP、確認対象、時刻、User-Agent に含まれる PrimarySwap のバージョンなどが伝わります。認証トークン、ゲーム登録、履歴、ウィンドウ名、モニター情報は送信しません。解析・広告・クラッシュ報告機能はありません。
 
@@ -27,6 +27,7 @@
 | games.xml | 登録名、実行パス、画面、復元方式と秒数 |
 | pending-v09.txt | 切り替え前後の画面名と相対配置・解像度。通常は復元時に削除 |
 | history.txt | 日時、ゲーム名、切り替え結果など。直近200件まで |
+| update-notice.txt | 更新の版番号と通知の保留・通知済み状態 |
 | updates-off.txt / skip-update.txt | 自動確認の停止、スキップ対象のタグ |
 | language.txt / theme.txt | 言語とテーマ |
 | skip-remove-confirmation.txt | 登録削除の確認省略 |
@@ -37,7 +38,7 @@
 
 ## English
 
-Release-channel builds query api.github.com for noilog/PrimarySwap ownership and latest release details about 15 seconds after launch, every 24 hours and on manual checks. Turn off automatic checks in About. In-flight requests may finish. Default custom builds disable updates. Only approval downloads the asset from github.com. Allowed HTTPS redirect hosts also include release-assets.githubusercontent.com and objects.githubusercontent.com. Requests expose the client IP, request time, resource and app version, without account tokens, game details, history or display data. No analytics, ads or crash reporting are implemented. Update preferences are stored in updates-off.txt and skip-update.txt. A temporary .psupdate- directory next to the executable holds staged files and backups. GitHub digest checks do not constitute an independent publisher signature. The roughly 100 ms poll is local. No packet capture was performed. Following a link, resolving a network shortcut, reading a shared executable or loading its metadata or icon can cause Windows or your browser to contact another system. Shared paths may expose client, authentication or path information. Use trusted local files. OS security checks and clipboard/cloud sync are controlled separately.
+Release-channel builds query api.github.com for noilog/PrimarySwap ownership and latest release details about 15 seconds after launch, every 24 hours (retrying after 15 minutes if a pending release check fails) and on manual checks. Turn off automatic checks in About. In-flight requests may finish. Default custom builds disable updates. Only approval downloads the asset from github.com. Allowed HTTPS redirect hosts also include release-assets.githubusercontent.com and objects.githubusercontent.com. Requests expose the client IP, request time, resource and app version, without account tokens, game details, history or display data. No analytics, ads or crash reporting are implemented. The update tag and pending or sent status are stored in update-notice.txt. Update preferences are stored in updates-off.txt and skip-update.txt. A temporary .psupdate- directory next to the executable holds staged files and backups. GitHub digest checks do not constitute an independent publisher signature. The roughly 100 ms poll is local. No packet capture was performed. Following a link, resolving a network shortcut, reading a shared executable or loading its metadata or icon can cause Windows or your browser to contact another system. Shared paths may expose client, authentication or path information. Use trusted local files. OS security checks and clipboard/cloud sync are controlled separately.
 
 Engine and PrimarySwap enumerate process IDs and names and query matching paths. A unique registered executable name is a fallback if path lookup fails, so names can collide. AddGame reads window titles, paths and icons when listing windows or retrieving a title. Review the selected name for personal information. WindowProbe checks bounds, not pixels. Display and Recovery change Windows display settings for the current user. Recovery may require manual intervention. Elevation is normally unnecessary. Optional startup uses WScript.Shell to create or remove PrimarySwap.lnk in the user Startup folder.
 

@@ -1,4 +1,4 @@
-# PrimarySwap 1.3.4
+# PrimarySwap 1.3.5
 
 [日本語](README.md) · English · [Privacy](PRIVACY.md) · [Build](BUILD.md)
 
@@ -18,7 +18,7 @@ When a registered game starts, PrimarySwap temporarily makes its chosen display 
 2. Right-click the ZIP and choose **Extract All**.
 3. Run `PrimarySwap.exe` from the folder containing `README.txt`. Administrator rights are normally unnecessary.
 
-Official version 1.3.4 is unsigned. If Windows warns you, check the source and SHA-256 on the release page. Do not run a file you cannot verify.
+Official version 1.3.5 is unsigned. If Windows warns you, check the source and SHA-256 on the release page. Do not run a file you cannot verify.
 
 ## Set up once
 
@@ -43,11 +43,11 @@ A crash cannot restore the display immediately. Restart PrimarySwap and review t
 *The update prompt shows a fictional version (1.4.0) for illustration.*
 
 
-Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Later defers the prompt until the next check. Skip this version hides only its automatic notification.
+Release-channel builds check GitHub about 15 seconds after startup and every 24 hours. Turn off automatic checks in About. Use Check for updates in About or the tray menu for a manual check. Automatic notices wait for 60 quiet seconds after registered games or full-screen activity. Pending notices survive restarts. Each release is announced once and remains accessible via Update ready. Later dismisses the dialog. Skip this version hides automatic notices for that release.
 
-Only Update now downloads the ZIP. Close registered games and full-screen apps first. Monitoring pauses briefly during restart. An open window returns with the new version shown for five seconds. Tray updates show a notification instead. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
+Only Update now downloads the ZIP. Manual updates are available during games and full-screen activity. If a display change is pending, confirm to restore the primary monitor first. This may affect the game display. A failed restoration cancels the update. Monitoring pauses briefly during restart. An open window returns with the new version shown for five seconds. Tray updates show a notification instead. The app attempts rollback if installation or startup fails. Do not power off during installation. If recovery fails, exit, preserve the .previous backups in the indicated folder and extract a fresh official ZIP elsewhere.
 
-For a manual upgrade, exit the old version from the tray, extract the new ZIP in a separate folder and run PrimarySwap.exe. On first launch, v1.3.4 copies registrations, settings and history from %LOCALAPPDATA%\ScreenLaunch to %LOCALAPPDATA%\PrimarySwap without replacing existing files. The old startup shortcut is migrated too. Use the new version from then on.
+For a manual upgrade, exit the old version from the tray, extract the new ZIP in a separate folder and run PrimarySwap.exe. On first launch, v1.3.5 copies registrations, settings and history from %LOCALAPPDATA%\ScreenLaunch to %LOCALAPPDATA%\PrimarySwap without replacing existing files. The old startup shortcut is migrated too. Use the new version from then on.
 
 To uninstall, disable startup, exit via the tray and remove the extracted files. Review both data folders before deleting any settings or history.
 
