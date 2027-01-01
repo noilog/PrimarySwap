@@ -9,9 +9,9 @@ using System.Collections.Generic;
 
 [assembly: AssemblyTitle("PrimarySwap")]
 [assembly: AssemblyProduct("PrimarySwap")]
-[assembly: AssemblyVersion("1.3.1.0")]
-[assembly: AssemblyFileVersion("1.3.1.0")]
-[assembly: AssemblyInformationalVersion("1.3.1")]
+[assembly: AssemblyVersion("1.3.2.0")]
+[assembly: AssemblyFileVersion("1.3.2.0")]
+[assembly: AssemblyInformationalVersion("1.3.2")]
 
 sealed class ActivityLog {
     const int Limit=200;
@@ -84,7 +84,7 @@ class AboutWindow:View{
         L(Lang.T("毎回メインモニターで開くゲーム向け"),42,112,475,33,17,true);
         L(Lang.T("ゲームの起動を検出すると、Windows のメインモニターを一時的に変更します。起動済みのゲームは移動しません。"),42,150,466,63,15);
         L(Lang.T("動作確認環境　Windows 11"),42,221,473,33,14).ForeColor=Skin.Muted;
-        var automatic=Put(new CheckBox{Text=Lang.English?"Check GitHub at startup and every 24 hours":"起動時と24時間ごとに GitHub で更新を確認",Enabled=Updates.Official,Checked=Updates.Official&&UpdatePrefs.Auto},24,281,510,32,14);
+        var automatic=Put(new SmoothCheckBox{Text=Lang.English?"Check GitHub at startup and every 24 hours":"起動時と24時間ごとに GitHub で更新を確認",Enabled=Updates.Official,Checked=Updates.Official&&UpdatePrefs.Auto},24,281,510,32,14);
         automatic.CheckedChanged+=delegate{Safe(()=>UpdatePrefs.SetAuto(automatic.Checked));automatic.Checked=UpdatePrefs.Auto;};
         L(!Updates.Official?(Lang.English?"Updates disabled in this custom build.":"独自ビルドでは更新機能は無効です。"):Lang.English?"Downloads start only after approval.":"ダウンロードとインストールには確認が必要です。",25,317,510,24,13).BackColor=Skin.Bg;
         B(Lang.T("更新を確認"),190,365,190,()=>{CheckRequested=true;Close();},true).Enabled=Updates.Official;

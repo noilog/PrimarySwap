@@ -1,4 +1,4 @@
-# PrimarySwap 1.3.1 公開候補 / Release candidate
+# PrimarySwap 1.3.2 公開候補 / Release candidate
 
 従来の1.2.2には更新機能がないため、最初の移行は手動です。旧版の設定と履歴は初回起動時に新しい保存先にコピーします。二重起動防止用の識別名は旧版と共通です。1.2.2以前の配布ファイルやリリースを変更する必要はありません。
 
@@ -6,8 +6,8 @@
 
 - 通常の Build.ps1 は独自版を生成します。自動・手動の更新を無効にして公式版による上書きを防ぎます。
 - Build.ps1 -ReleaseChannel は更新機能を有効にし、PrimarySwap-win.zip を作ります。ローカルで生成したものは引き続き独自ビルドです。
-- ビルド確認時の配布候補 EXE SHA-256（Roslyn 4.14.0-3.25412.6）  
-  86350B2AE5D0123932CFDB29F6F62D3DFF821160E2A195939C6241BE445839F2
+- ビルド確認時の配布候補 EXE SHA-256（Roslyn 4.14.0-3.26424.7）
+  BE8814630C9F57B7ABDA36DB7147DF858D3FE75F7222C40366C87FEABBDDFE47
 - テストは別ビルドです。画面は架空データで描画し、LogoBuild で本体の図形からアイコンを再生成します。外部フォントファイルの同梱はありません。
 
 ## 更新時の確認
@@ -18,6 +18,6 @@ noilog/PrimarySwap の所有者IDとリポジトリ名、安定版タグ、固�
 
 ## English
 
-Upgrade manually from 1.2.2. Preferences and history remain in the same location. The default build disables both kinds of checks. The release-channel flag enables updates and produces the three-file distribution. Locally built copies remain custom builds.
+Upgrade manually from 1.2.2. Preferences and history are copied to the PrimarySwap folder on first launch. The default build disables both kinds of checks. The release-channel flag enables updates and produces the three-file distribution. Locally built copies remain custom builds.
 
 Checks include the repository owner ID and name, stable tag, exact asset URL, GitHub digest, ZIP contents, assembly name and version. The digest is not an independent signature. Use a dedicated writable local folder. The previous process waits for startup confirmation and attempts rollback on failure. Power loss, forced termination or disk errors may require manual recovery. Offline tests do not cover live GitHub delivery, real games or Windows sign-in.

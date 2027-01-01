@@ -12,7 +12,7 @@ sealed partial class RemovalDialog:View{
         L(Lang.T("このゲームを一覧から削除しますか？"),36,26,414,31,17,true);
         var game=L(name,36,58,414,28,16,true);game.ForeColor=Skin.Accent;
         L(Lang.T("ゲーム本体は削除されません。"),36,88,414,27,14).ForeColor=Skin.Muted;
-        skip=Put(new CheckBox{Text=Lang.T("今後この確認を表示しない"),Cursor=Cursors.Hand},25,137,440,34,15);
+        skip=Put(new SmoothCheckBox{Text=Lang.T("今後この確認を表示しない"),Cursor=Cursors.Hand},25,137,440,34,15);
         var remove=(ActionButton)B(Lang.T("削除"),202,192,115,()=>DialogResult=DialogResult.Yes);
         remove.Destructive=true;
         var cancel=B(Lang.T("キャンセル"),329,192,138,()=>DialogResult=DialogResult.Cancel);

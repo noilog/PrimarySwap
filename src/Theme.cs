@@ -10,6 +10,48 @@ using System.Text;
 
 using System.Drawing.Drawing2D;
 
+// Use grayscale antialiasing on both screen and off-screen row surfaces.
+static class SmoothText {
+    public static void DrawText(Graphics g,string text,Font font,Rectangle bounds,Color color,TextFormatFlags flags){
+        if(string.IsNullOrEmpty(text)||bounds.Width<=0||bounds.Height<=0)return;
+        var old=g.TextRenderingHint;
+        try{
+            g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            using(var brush=new SolidBrush(color))
+            using(var format=new StringFormat()){
+                format.LineAlignment=StringAlignment.Center;
+                if((flags&TextFormatFlags.HorizontalCenter)!=0)format.Alignment=StringAlignment.Center;
+                else if((flags&TextFormatFlags.Right)!=0)format.Alignment=StringAlignment.Far;
+                if((flags&TextFormatFlags.SingleLine)!=0)format.FormatFlags|=StringFormatFlags.NoWrap;
+                if((flags&TextFormatFlags.EndEllipsis)!=0)format.Trimming=StringTrimming.EllipsisCharacter;
+                g.DrawString(text,font,brush,bounds,format);
+            }
+        }finally{g.TextRenderingHint=old;}
+    }
+}
+
+class SmoothLabel:Label {
+    public SmoothLabel(){UseCompatibleTextRendering=true;}
+    protected override void OnPaint(PaintEventArgs e){
+        var old=e.Graphics.TextRenderingHint;
+        try{
+            e.Graphics.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            base.OnPaint(e);
+        }finally{e.Graphics.TextRenderingHint=old;}
+    }
+}
+
+class SmoothCheckBox:CheckBox {
+    public SmoothCheckBox(){UseCompatibleTextRendering=true;}
+    protected override void OnPaint(PaintEventArgs e){
+        var old=e.Graphics.TextRenderingHint;
+        try{
+            e.Graphics.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            base.OnPaint(e);
+        }finally{e.Graphics.TextRenderingHint=old;}
+    }
+}
+
 static class Skin {
     public static string[] Names{get{return new string[]{Lang.T("ライト"),Lang.T("ダーク"),Lang.T("ミント"),Lang.T("サクラ"),Lang.T("トワイライト")};}}
     static string[] colors={
@@ -101,7 +143,7 @@ class ActionButton:Button{
             int s=(int)(14*k);using(var b=new SolidBrush(Skin.First))g.FillEllipse(b,s,(Height-s)/2,s,s);
             rect.X+=s;rect.Width-=s;
         }
-        TextRenderer.DrawText(g,Text,Font,rect,!Enabled?Skin.Muted:Primary?Color.White:Destructive?(Skin.Dark?Color.Salmon:Color.Firebrick):Skin.Ink,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine);
+        SmoothText.DrawText(g,Text,Font,rect,!Enabled?Skin.Muted:Primary?Color.White:Destructive?(Skin.Dark?Color.Salmon:Color.Firebrick):Skin.Ink,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine);
         if(Focused&&ShowFocusCues)ControlPaint.DrawFocusRectangle(g,Rectangle.Inflate(ClientRectangle,-5,-5));
     }
 }
@@ -113,7 +155,7 @@ class MenuStyle:ToolStripProfessionalRenderer{
     protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e){
         using(var b=new SolidBrush(e.Item.Selected?Skin.Tint:Skin.Card))e.Graphics.FillRectangle(b,new Rectangle(Point.Empty,e.Item.Size));
     }
-    protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e){e.TextColor=e.Item.Selected?Skin.Accent:Skin.Ink;base.OnRenderItemText(e);}
+    protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e){SmoothText.DrawText(e.Graphics,e.Text,e.TextFont,e.TextRectangle,e.Item.Selected?Skin.Accent:Skin.Ink,e.TextFormat|TextFormatFlags.SingleLine);}
 }
 class LoginSwitch:CheckBox{
     public LoginSwitch(){DoubleBuffered=true;}
@@ -122,7 +164,7 @@ class LoginSwitch:CheckBox{
         int h=(int)(Height*.56),y=(Height-h)/2,w=(int)(h*1.82),pad=Math.Max(2,h/8);
         Skin.Box(g,new Rectangle(0,y,w,h),h/2,Checked?Skin.First:Skin.Muted,Color.Transparent,Checked);
         g.FillEllipse(Brushes.White,Checked?w-h+pad:pad,y+pad,h-2*pad,h-2*pad);
-        TextRenderer.DrawText(g,Text,Font,new Rectangle(w+Height/5,0,Width-w-Height/5,Height),Skin.Ink,TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine);
+        SmoothText.DrawText(g,Text,Font,new Rectangle(w+Height/5,0,Width-w-Height/5,Height),Skin.Ink,TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine);
         if(Focused&&ShowFocusCues)ControlPaint.DrawFocusRectangle(g,ClientRectangle);
     }
 }

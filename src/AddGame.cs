@@ -27,9 +27,9 @@ class Welcome:Panel{
                     pen.DashPattern=new float[]{5,4};g.DrawPath(pen,border);
                 }
                 var s=g.Save();g.TranslateTransform(Width/2-p(24),p(38));Skin.Mark(g,p(48));g.Restore(s);
-                TextRenderer.DrawText(g,Lang.T("ゲームを追加"),bold,new Rectangle(0,p(96),Width,p(26)),Skin.Accent,center);
-                TextRenderer.DrawText(g,Lang.T("クリックして選択"),small,new Rectangle(0,p(134),Width,p(24)),Skin.Ink,center);
-                TextRenderer.DrawText(g,Lang.T("または .exe / .lnk をドロップ"),small,new Rectangle(0,p(158),Width,p(24)),Skin.Muted,center);
+                SmoothText.DrawText(g,Lang.T("ゲームを追加"),bold,new Rectangle(0,p(96),Width,p(26)),Skin.Accent,center);
+                SmoothText.DrawText(g,Lang.T("クリックして選択"),small,new Rectangle(0,p(134),Width,p(24)),Skin.Ink,center);
+                SmoothText.DrawText(g,Lang.T("または .exe / .lnk をドロップ"),small,new Rectangle(0,p(158),Width,p(24)),Skin.Muted,center);
                 return;
             }
             string[] steps={Lang.T("起動中のゲームを追加"),Lang.T("配置図からモニターを選択"),Lang.T("次回から普段どおり起動")};
@@ -38,9 +38,9 @@ class Welcome:Panel{
                 int y=p(i*65+4);
                 var badge=new Rectangle(0,y+p(4),p(33),p(33));
                 Skin.Box(g,badge,p(11),Skin.Tint,Color.Transparent);
-                TextRenderer.DrawText(g,(i+1).ToString(),bold,badge,Skin.Accent,center);
-                TextRenderer.DrawText(g,steps[i],bold,new Rectangle(p(46),y,Width-p(46),p(23)),Skin.Ink,left);
-                TextRenderer.DrawText(g,tips[i],small,new Rectangle(p(46),y+p(24),Width-p(46),p(24)),Skin.Muted,left);
+                SmoothText.DrawText(g,(i+1).ToString(),bold,badge,Skin.Accent,center);
+                SmoothText.DrawText(g,steps[i],bold,new Rectangle(p(46),y,Width-p(46),p(23)),Skin.Ink,left);
+                SmoothText.DrawText(g,tips[i],small,new Rectangle(p(46),y+p(24),Width-p(46),p(24)),Skin.Muted,left);
             }
         }
     }
@@ -91,16 +91,16 @@ partial class Picker:View{
         var g=e.Graphics;var r=e.Bounds;
         using(var b=new SolidBrush(Skin.Card))g.FillRectangle(b,r);
         var flags=TextFormatFlags.NoPrefix|TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter;
-        if(row==null){TextRenderer.DrawText(g,list.Items[e.Index].ToString(),list.Font,r,Skin.Muted,flags|TextFormatFlags.HorizontalCenter);return;}
+        if(row==null){SmoothText.DrawText(g,list.Items[e.Index].ToString(),list.Font,r,Skin.Muted,flags|TextFormatFlags.HorizontalCenter);return;}
         bool selected=(e.State & DrawItemState.Selected)!=0;
         if(selected)Skin.Box(g,Rectangle.Inflate(r,-P(5),-P(2)),P(9),Skin.Tint,Skin.Accent);
         int mid=r.Y+r.Height/2;
         g.DrawIcon(row.Icon??SystemIcons.Application,new Rectangle(P(17),mid-P(16),P(32),P(32)));
         int width=r.Width-P(row.Known?166:84);
-        TextRenderer.DrawText(g,row.Title,list.Font,new Rectangle(P(61),mid-P(23),width,P(23)),selected?Skin.Accent:Skin.Ink,flags);
+        SmoothText.DrawText(g,row.Title,list.Font,new Rectangle(P(61),mid-P(23),width,P(23)),selected?Skin.Accent:Skin.Ink,flags);
         using(var f=new Font("Segoe UI",13*scale,FontStyle.Regular,GraphicsUnit.Pixel))
-            TextRenderer.DrawText(g,row.Exe,f,new Rectangle(P(61),mid,width,P(22)),Skin.Muted,flags);
-        if(row.Known)TextRenderer.DrawText(g,Lang.T("登録済み"),list.Font,new Rectangle(r.Right-P(96),r.Y,P(85),r.Height),Skin.Muted,flags);
+            SmoothText.DrawText(g,row.Exe,f,new Rectangle(P(61),mid,width,P(22)),Skin.Muted,flags);
+        if(row.Known)SmoothText.DrawText(g,Lang.T("登録済み"),list.Font,new Rectangle(r.Right-P(96),r.Y,P(85),r.Height),Skin.Muted,flags);
     }
     void UpdateChoice(){
         var row=list.SelectedItem as Row;

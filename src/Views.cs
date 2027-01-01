@@ -68,7 +68,7 @@ class View:Form{
     }
     protected override void Dispose(bool disposing){base.Dispose(disposing);if(disposing&&fonts!=null){foreach(var f in fonts.Values)f.Dispose();fonts.Clear();}}
     protected Label L(string text,int x,int y,int w,int h,int size=15,bool bold=false){
-        return Put(new Label{Text=text,TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true,UseMnemonic=false,BackColor=white},x,y,w,h,size,bold);
+        return Put(new SmoothLabel{Text=text,TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true,UseMnemonic=false,BackColor=white},x,y,w,h,size,bold);
     }
     protected Button B(string text,int x,int y,int w,Action action,bool main=false){
         var b=Put(new ActionButton{Primary=main,OnCard=this is PrimarySwap&&y<420,Destructive=text==Lang.T("登録を削除"),Text=text,FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand,BackColor=main?blue:white,ForeColor=main?white:ink},x,y,w,38,14,true);
@@ -107,7 +107,7 @@ class Editor:View{
             if(e.Index<0)return;
             bool highlight=(e.State&DrawItemState.Selected)!=0;
             using(var fill=new SolidBrush(highlight?Skin.Tint:Skin.Card))e.Graphics.FillRectangle(fill,e.Bounds);
-            TextRenderer.DrawText(e.Graphics,mode.Items[e.Index].ToString(),mode.Font,e.Bounds,Skin.Ink,TextFormatFlags.NoPrefix|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis);
+            SmoothText.DrawText(e.Graphics,mode.Items[e.Index].ToString(),mode.Font,e.Bounds,Skin.Ink,TextFormatFlags.NoPrefix|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis);
         };
         mode.Items.AddRange(new[]{Lang.T("全画面表示を確認したら（推奨）"),Lang.T("切り替えてから指定秒数が経過したら"),Lang.T("ゲームを終了したら")});
         var sec=Put(new NumericUpDown{Minimum=1,Maximum=600,Value=g.Seconds>0?g.Seconds:10},391,200,95,30);

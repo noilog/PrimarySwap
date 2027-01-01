@@ -61,7 +61,7 @@ class Screens:Panel{
                 var a=path.GetBounds();float z=Math.Min(Math.Min(27*zoom,(r.Height-h)*0.55f)/a.Height,r.Width*0.7f/a.Width);
                 mat.Translate(r.Left+r.Width/2f,r.Top+(r.Height-h)/2f);mat.Scale(z,z);mat.Translate(-a.Left-a.Width/2,-a.Top-a.Height/2);path.Transform(mat);g.FillPath(b,path);
             }
-            if(h>0)TextRenderer.DrawText(g,caption,Font,new Rectangle(r.Left,r.Top+r.Height/2+4,r.Width,h),color,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.NoPadding);
+            if(h>0)SmoothText.DrawText(g,caption,Font,new Rectangle(r.Left,r.Top+r.Height/2+4,r.Width,h),color,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter|TextFormatFlags.NoPadding);
         }
     }
 }

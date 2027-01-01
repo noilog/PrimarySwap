@@ -43,7 +43,7 @@ partial class PrimarySwap:View{
             else if(File.Exists(startup))File.Delete(startup);
         }catch{login.Checked=!login.Checked;throw;}
     }
-    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.1"){
+    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.2"){
         testing=test;watch.Persist=!test;games=Catalog.Load();StartPosition=FormStartPosition.CenterScreen;MinimizeBox=true;
         Put(new Surface{Header=true},0,0,864,74);
         Put(new Surface{Logo=true},24,16,42,42);
@@ -140,11 +140,11 @@ partial class PrimarySwap:View{
         var icon=icons[game.FileName];
         g.DrawIcon(icon??SystemIcons.Application,new Rectangle(P(16),mid-P(16),P(32),P(32)));
         var flags=TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine|TextFormatFlags.EndEllipsis|TextFormatFlags.NoPrefix;
-        TextRenderer.DrawText(g,game.Name,list.Font,new Rectangle(P(54),r.Y,r.Width-P(60)-P(Ready(game)?29:61),r.Height),ink,flags);
+        SmoothText.DrawText(g,game.Name,list.Font,new Rectangle(P(54),r.Y,r.Width-P(60)-P(Ready(game)?29:61),r.Height),ink,flags);
         int chipWidth=P(Ready(game)?29:61);
         var chip=new Rectangle(r.Right-chipWidth-P(9),mid-P(13),chipWidth,P(26));
         Skin.Box(g,chip,P(7),Skin.Screen,Color.Transparent,current&&Ready(game));
-        TextRenderer.DrawText(g,Ready(game)?Screens.Num(game.Target):Lang.T("未設定"),list.Font,chip,current&&Ready(game)?Color.White:muted,flags|TextFormatFlags.HorizontalCenter);
+        SmoothText.DrawText(g,Ready(game)?Screens.Num(game.Target):Lang.T("未設定"),list.Font,chip,current&&Ready(game)?Color.White:muted,flags|TextFormatFlags.HorizontalCenter);
     }
     void Reload(int index){
         configured=games.Where(Ready).ToList();
@@ -286,7 +286,7 @@ partial class PrimarySwap:View{
         var forms=new List<Form>();
         foreach(var d in Display.Read()){
             var f=new Form{FormBorderStyle=FormBorderStyle.None,TopMost=true,ShowInTaskbar=false,StartPosition=FormStartPosition.Manual,Bounds=NumberBounds(d.m)};
-            f.Controls.Add(new Label{Dock=DockStyle.Fill,Text=Screens.Num(d.name),Font=new Font("Segoe UI",40,FontStyle.Bold),TextAlign=ContentAlignment.MiddleCenter,BackColor=blue,ForeColor=white});
+            f.Controls.Add(new SmoothLabel{Dock=DockStyle.Fill,Text=Screens.Num(d.name),Font=new Font("Segoe UI",40,FontStyle.Bold),TextAlign=ContentAlignment.MiddleCenter,BackColor=blue,ForeColor=white});
             forms.Add(f);f.Show(this);
         }
         var t=new Timer{Interval=2500};t.Tick+=delegate{t.Dispose();foreach(var f in forms)f.Dispose();};t.Start();
