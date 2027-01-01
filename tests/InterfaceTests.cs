@@ -220,7 +220,7 @@ partial class PrimarySwap{
   SetProcessDpiAwarenessContext(new IntPtr(-4));
   Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
   Application.EnableVisualStyles();
-  Lang.Samples();Lang.English=args.Contains("--en");return Check();
+  Lang.Samples();Lang.English=args.Contains("--en");var code=Check();if(!SmoothText.Available||SmoothText.failures!=0)throw new Exception("DirectWrite unavailable or failed");return code;
  }
 }
 class InterfaceTests{[STAThread]static int Main(string[] args){return PrimarySwap.MainTests(args);}}

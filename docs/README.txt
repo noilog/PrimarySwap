@@ -1,4 +1,4 @@
-﻿PrimarySwap 1.3.3   |   Windows 11   |   日本語・English
+﻿PrimarySwap 1.3.4   |   Windows 11   |   日本語・English
 English guide below. Search for [English].
 
 
@@ -112,6 +112,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 「いいえ」を選ぶと対象ファイルを変更せずに終了します。
 
 主な更新履歴
+1.3.4   DirectWrite で文字の読みやすさを改善。チェック欄の背景色を修正
 1.3.3   更新後にメイン画面を再表示し、更新完了とバージョンをお知らせ
 1.3.2   画面の配色と配置を維持し、一覧やボタンなどの文字を滑らかに表示
 1.3.1   保存先と自動起動名を PrimarySwap に統一。旧設定を自動移行
@@ -127,7 +128,7 @@ Enter で保存、Esc でキャンセルします。別の入力欄や行に移�
 初回は作業中のファイルを保存し、元のメイン画面を確認してからお試しください。
 
 [English]
-PrimarySwap 1.3.3 for Windows 11
+PrimarySwap 1.3.4 for Windows 11
 
 What it does
 PrimarySwap helps with games that always open on the Windows primary display.
@@ -205,6 +206,7 @@ Archiving the list starts an empty list. After archiving a recovery record, chec
 Choose No to exit without modifying the affected file.
 
 Release highlights
+1.3.4   Improve text rendering with DirectWrite and fix checkbox backgrounds
 1.3.3   Restore the open window and show the installed version after updating
 1.3.2   Smooth text in lists, buttons and dialogs while preserving colors and layout
 1.3.1   Migrate settings and startup shortcut to PrimarySwap

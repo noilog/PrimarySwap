@@ -43,7 +43,7 @@ partial class PrimarySwap:View{
             else if(File.Exists(startup))File.Delete(startup);
         }catch{login.Checked=!login.Checked;throw;}
     }
-    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.3"){
+    public PrimarySwap(bool test):base(864,490,"PrimarySwap 1.3.4"){
         testing=test;watch.Persist=!test;games=Catalog.Load();StartPosition=FormStartPosition.CenterScreen;MinimizeBox=true;
         Put(new Surface{Header=true},0,0,864,74);
         Put(new Surface{Logo=true},24,16,42,42);

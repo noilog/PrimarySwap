@@ -16,10 +16,16 @@ Push-Location -LiteralPath $PSScriptRoot
 try{
     $out=Join-Path $PSScriptRoot artifacts
     [IO.Directory]::CreateDirectory($out) | Out-Null
+    $vs=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    $vc=& $vs -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'VC\Auxiliary\Build\vcvars64.bat' | Select-Object -First 1
+    if(!$vc){throw 'Install VS Desktop development with C++ and the Windows SDK.'}
+    & .\src\BuildRenderer.cmd $vc
+    if($LASTEXITCODE){throw 'Renderer compilation failed'}
     $files='AddGame Display Engine GameActions Language PrimarySwap Recovery Removal Screens Support Theme Views WindowProbe Updates UpdateUI Migration'.Split(' ') | ForEach-Object {"src\$_.cs"}
-    $opts='/r:System.IO.Compression.dll','/r:System.Web.Extensions.dll','/nologo','/optimize+','/debug-','/deterministic+','/codepage:65001','/platform:anycpu','/win32icon:src\PrimarySwap.ico'
+    $opts='/r:System.IO.Compression.dll','/r:System.Web.Extensions.dll','/nologo','/optimize+','/debug-','/deterministic+','/codepage:65001','/platform:anycpu','/resource:artifacts\Renderer.dll,PrimarySwap.Renderer','/win32icon:src\PrimarySwap.ico'
     if($ReleaseChannel){$opts+="/define:RELEASE_CHANNEL"}
     if($Test){
+        $opts+="/define:UI_TEST"
         [IO.Directory]::CreateDirectory((Join-Path $out tests)) | Out-Null
         $extra='Crash Damage ExitTest Paint97 RenameTest Verify InterfaceTests UpdateTests MigrationTests LogoBuild'.Split(' ') | ForEach-Object {"tests\$_.cs"}
         & $Compiler @opts /target:exe /main:UpdateTests /out:artifacts\tests\PrimarySwap.exe @files @extra

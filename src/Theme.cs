@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Drawing;
@@ -10,10 +10,67 @@ using System.Text;
 
 using System.Drawing.Drawing2D;
 
-// Use grayscale antialiasing on both screen and off-screen row surfaces.
+
 static class SmoothText {
+    [UnmanagedFunctionPointer(CallingConvention.StdCall,CharSet=CharSet.Unicode)]
+    delegate int Painter(IntPtr dc,string text,int length,string family,float size,int bold,int color,int x,int y,int w,int h,int align,int wrap,int trim);
+    [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]
+    static extern IntPtr LoadLibraryEx(string path,IntPtr file,uint flags);
+    [DllImport("kernel32.dll",ExactSpelling=true,CharSet=CharSet.Ansi)]
+    static extern IntPtr GetProcAddress(IntPtr module,string name);
+    static readonly Painter PaintText=LoadPainter();
+    internal static bool Available=>PaintText!=null;
+    static Painter LoadPainter(){
+        try{
+            if(!Environment.Is64BitProcess)return null;
+            byte[] bytes;
+            using(var input=typeof(SmoothText).Assembly.GetManifestResourceStream("PrimarySwap.Renderer"))
+            using(var copy=new MemoryStream()){
+                if(input==null)return null;
+                input.CopyTo(copy);bytes=copy.ToArray();
+            }
+            string hash;
+            using(var sha=System.Security.Cryptography.SHA256.Create())hash=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","");
+#if UI_TEST
+            var root=Application.StartupPath;
+#else
+            var root=Catalog.Root;
+#endif
+            var dir=Directory.CreateDirectory(Path.Combine(root,"Renderer")).FullName;
+            var path=Path.Combine(dir,hash+".dll");
+            if(!File.Exists(path)){
+                using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+                    output.Write(bytes,0,bytes.Length);
+            }
+            // Keep the verified file locked against replacement through LoadLibraryEx.
+            using(var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))
+            using(var reader=new BinaryReader(file)){
+                if(file.Length!=bytes.Length||!reader.ReadBytes(bytes.Length).SequenceEqual(bytes))return null;
+                var module=LoadLibraryEx(path,IntPtr.Zero,0x800); // LOAD_LIBRARY_SEARCH_SYSTEM32
+                if(module==IntPtr.Zero)return null;
+                var proc=GetProcAddress(module,"PaintText");
+                if(proc==IntPtr.Zero)return null;
+                return (Painter)Marshal.GetDelegateForFunctionPointer(proc,typeof(Painter));
+            }
+        }catch(Exception ex){Debug.WriteLine(ex);return null;}
+    }
+    internal static int failures;
+    static bool missing;
+    static bool Write(Graphics g,string text,Font font,Rectangle r,Color color,TextFormatFlags flags){
+        if(missing||!Available)return false;
+        int align=(flags&TextFormatFlags.HorizontalCenter)!=0?1:(flags&TextFormatFlags.Right)!=0?2:0;
+        float size=font.Unit==GraphicsUnit.Pixel?font.Size:font.SizeInPoints*g.DpiY/72;
+        var dc=g.GetHdc();
+        try{
+            if(PaintText(dc,text,text.Length,font.Name,size,font.Bold?1:0,color.ToArgb(),r.X,r.Y,r.Width,r.Height,align,
+                (flags&TextFormatFlags.SingleLine)==0?1:0,(flags&TextFormatFlags.EndEllipsis)!=0?1:0)>=0)return true;
+        }catch(DllNotFoundException){missing=true;}
+        finally{g.ReleaseHdc(dc);}
+        failures++;return false;
+    }
     public static void DrawText(Graphics g,string text,Font font,Rectangle bounds,Color color,TextFormatFlags flags){
         if(string.IsNullOrEmpty(text)||bounds.Width<=0||bounds.Height<=0)return;
+        if(Write(g,text,font,bounds,color,flags))return;
         var old=g.TextRenderingHint;
         try{
             g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
@@ -33,22 +90,28 @@ static class SmoothText {
 class SmoothLabel:Label {
     public SmoothLabel(){UseCompatibleTextRendering=true;}
     protected override void OnPaint(PaintEventArgs e){
-        var old=e.Graphics.TextRenderingHint;
-        try{
-            e.Graphics.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-            base.OnPaint(e);
-        }finally{e.Graphics.TextRenderingHint=old;}
+        var r=ClientRectangle;
+        int pad=(int)Math.Round(Font.Size/6);
+        r.Inflate(-pad,0);
+        var flags=TextFormatFlags.EndEllipsis;
+        if(TextAlign==ContentAlignment.MiddleCenter)flags|=TextFormatFlags.HorizontalCenter;
+        if(TextAlign==ContentAlignment.MiddleRight)flags|=TextFormatFlags.Right;
+        if(r.Height<Font.Height*1.7)flags|=TextFormatFlags.SingleLine;
+        SmoothText.DrawText(e.Graphics,Text,Font,r,Enabled?ForeColor:Skin.Muted,flags);
     }
 }
-
 class SmoothCheckBox:CheckBox {
-    public SmoothCheckBox(){UseCompatibleTextRendering=true;}
+    public SmoothCheckBox(){DoubleBuffered=true;}
     protected override void OnPaint(PaintEventArgs e){
-        var old=e.Graphics.TextRenderingHint;
-        try{
-            e.Graphics.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
-            base.OnPaint(e);
-        }finally{e.Graphics.TextRenderingHint=old;}
+        var g=e.Graphics;
+        g.Clear(BackColor);
+        var state=Checked?(Enabled?System.Windows.Forms.VisualStyles.CheckBoxState.CheckedNormal:System.Windows.Forms.VisualStyles.CheckBoxState.CheckedDisabled):
+            (Enabled?System.Windows.Forms.VisualStyles.CheckBoxState.UncheckedNormal:System.Windows.Forms.VisualStyles.CheckBoxState.UncheckedDisabled);
+        var size=CheckBoxRenderer.GetGlyphSize(g,state);
+        CheckBoxRenderer.DrawCheckBox(g,new Point(0,(Height-size.Height)/2),state);
+        int left=size.Width+5;
+        SmoothText.DrawText(g,Text,Font,new Rectangle(left,0,Width-left,Height),Enabled?ForeColor:Skin.Muted,TextFormatFlags.SingleLine);
+        if(Focused&&ShowFocusCues)ControlPaint.DrawFocusRectangle(g,ClientRectangle);
     }
 }
 

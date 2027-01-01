@@ -14,13 +14,12 @@ class View:Form{
     // Composite each one off screen, including its background, before presenting it.
     protected void PaintRow(object sender,DrawItemEventArgs e,DrawItemEventHandler paint){
         if(e.Index<0||e.Bounds.Width<1||e.Bounds.Height<1)return;
-        using(var image=new Bitmap(e.Bounds.Width,e.Bounds.Height,System.Drawing.Imaging.PixelFormat.Format32bppRgb)){
-            using(var g=Graphics.FromImage(image)){
-                g.Clear(Skin.Card);
-                var row=new DrawItemEventArgs(g,e.Font,new Rectangle(Point.Empty,e.Bounds.Size),e.Index,e.State,e.ForeColor,e.BackColor);
-                paint(sender,row);
-            }
-            e.Graphics.DrawImageUnscaled(image,e.Bounds.Location);
+        using(var buffer=BufferedGraphicsManager.Current.Allocate(e.Graphics,e.Bounds)){
+            var g=buffer.Graphics;
+            g.ResetTransform();
+            g.Clear(Skin.Card);
+            paint(sender,new DrawItemEventArgs(g,e.Font,new Rectangle(Point.Empty,e.Bounds.Size),e.Index,e.State,e.ForeColor,e.BackColor));
+            buffer.Render(e.Graphics);
         }
     }
     public float scale=1;

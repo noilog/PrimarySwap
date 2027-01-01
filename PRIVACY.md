@@ -20,7 +20,7 @@
 
 ## ローカル保存
 
-保存先は %LOCALAPPDATA%\PrimarySwap です。初回起動時に旧フォルダー %LOCALAPPDATA%\ScreenLaunch から設定と履歴をコピーします。旧データは残ります。旧自動起動リンク ScreenLaunch-Watch.lnk は新しいリンクの確認後に削除します。アプリ独自の暗号化はありません。
+描画用DLLはEXEに内蔵し、起動時に Renderer サブフォルダーに保存します。描画キャッシュはメモリ内のみです。保存先は %LOCALAPPDATA%\PrimarySwap です。初回起動時に旧フォルダー %LOCALAPPDATA%\ScreenLaunch から設定と履歴をコピーします。旧データは残ります。旧自動起動リンク ScreenLaunch-Watch.lnk は新しいリンクの確認後に削除します。アプリ独自の暗号化はありません。
 
 | ファイル | 内容 |
 |---|---|
@@ -41,4 +41,4 @@ Release-channel builds query api.github.com for noilog/PrimarySwap ownership and
 
 Engine and PrimarySwap enumerate process IDs and names and query matching paths. A unique registered executable name is a fallback if path lookup fails, so names can collide. AddGame reads window titles, paths and icons when listing windows or retrieving a title. Review the selected name for personal information. WindowProbe checks bounds, not pixels. Display and Recovery change Windows display settings for the current user. Recovery may require manual intervention. Elevation is normally unnecessary. Optional startup uses WScript.Shell to create or remove PrimarySwap.lnk in the user Startup folder.
 
-The files listed above are stored without app-level encryption under %LOCALAPPDATA%\PrimarySwap. First launch imports settings and history from %LOCALAPPDATA%\ScreenLaunch and records completion in .migration-v131. Old data remains there. The legacy startup link is removed only after checking the new one. They contain game names, paths, monitor choices, restore options, pending layout data, the latest 200 activity events, preferences, temporary files and backups. History is copied to the clipboard only on request. Removing a registration does not erase history. Clear history separately. New events will still be recorded. After restoration, disable startup and quit before removing local data. Redact names, paths and timestamps before sharing.
+The embedded rendering DLL is extracted to the Renderer subfolder. Rendered text is cached only in memory. The files listed above are stored without app-level encryption under %LOCALAPPDATA%\PrimarySwap. First launch imports settings and history from %LOCALAPPDATA%\ScreenLaunch and records completion in .migration-v131. Old data remains there. The legacy startup link is removed only after checking the new one. They contain game names, paths, monitor choices, restore options, pending layout data, the latest 200 activity events, preferences, temporary files and backups. History is copied to the clipboard only on request. Removing a registration does not erase history. Clear history separately. New events will still be recorded. After restoration, disable startup and quit before removing local data. Redact names, paths and timestamps before sharing.
